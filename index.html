@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SILKYFY — Men's &amp; Women's Wear | SILKYFY PRIVATE LIMITED</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -274,10 +275,10 @@
           <p class="text-xs text-brand-muted">Save your wishlist, delivery address, and track COD orders.</p>
         </div>
 
-        <button type="button" onclick="loginWithGooglePreview()" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold py-3 rounded-full text-sm transition-all shadow-2xs">
-          <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">G</span>
-          <span>Continue with Google</span>
-        </button>
+        <div class="flex flex-col items-center gap-2">
+          <div id="g_id_signin" class="w-full flex justify-center min-h-[44px]"></div>
+          <p id="g_id_status" class="hidden text-[11px] text-amber-700 text-center"></p>
+        </div>
 
         <div class="relative text-center text-[11px] text-brand-muted">
           <span class="bg-white px-3 relative z-10">or sign in with details</span>
@@ -809,6 +810,7 @@
       }
 
       if (route === "/shop") renderCatalog();
+      if (route === "/login") initGoogleSignIn();
       if (route === "/profile") renderProfile();
       if (route === "/settings") renderSettings();
       if (route === "/cart") renderCart();
@@ -1178,15 +1180,73 @@
       showToast("Order receipt copied!");
     }
 
-    function loginWithGooglePreview() {
-      state.user = {
-        name: "Aarav Sharma",
-        email: "aarav.sharma@gmail.com",
-        picture: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
-      };
-      persist();
-      showToast("Signed in with Google!");
-      navigateTo("/profile");
+    const GOOGLE_CLIENT_ID = "1025071981002-40tburh4f3srcr2j1f4l2ahkng2df0lh.apps.googleusercontent.com";
+
+    function decodeJwtResponse(token) {
+      const base64Url = token.split(".")[1];
+      const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+      const jsonPayload = decodeURIComponent(
+        atob(base64)
+          .split("")
+          .map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+          .join("")
+      );
+      return JSON.parse(jsonPayload);
+    }
+
+    function handleGoogleCredentialResponse(response) {
+      try {
+        const payload = decodeJwtResponse(response.credential);
+        state.user = {
+          name: payload.name || payload.email,
+          email: payload.email,
+          picture: payload.picture || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+        };
+        persist();
+        showToast(`Welcome, ${state.user.name}!`);
+        navigateTo("/profile");
+      } catch (err) {
+        console.error("Google Sign-In error:", err);
+        showToast("Google Sign-In failed. Please try again.");
+      }
+    }
+
+    let googleInitialized = false;
+    function initGoogleSignIn() {
+      const container = document.getElementById("g_id_signin");
+      const statusEl = document.getElementById("g_id_status");
+      if (!container) return;
+
+      if (window.location.protocol === "file:") {
+        if (statusEl) {
+          statusEl.textContent = "Google Sign-In requires HTTPS (your live GitHub Pages URL).";
+          statusEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (!window.google || !google.accounts || !google.accounts.id) {
+        setTimeout(initGoogleSignIn, 300);
+        return;
+      }
+
+      if (!googleInitialized) {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredentialResponse,
+          auto_select: false
+        });
+        googleInitialized = true;
+      }
+
+      container.innerHTML = "";
+      google.accounts.id.renderButton(container, {
+        theme: "outline",
+        size: "large",
+        shape: "pill",
+        text: "continue_with",
+        width: 320
+      });
     }
 
     function submitMemberLogin(e) {
@@ -1203,6 +1263,9 @@
     }
 
     function signOutUser() {
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.disableAutoSelect();
+      }
       state.user = null;
       persist();
       showToast("Signed out");
