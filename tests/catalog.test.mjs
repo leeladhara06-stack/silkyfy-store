@@ -30,7 +30,16 @@ test('all product data matches the backend, explicit gender categories and text 
   assert.equal(new Set(products.map(p=>p.id)).size,100);
   assert.equal(products.filter(p=>p.gender==='MEN').length,50);
   assert.equal(products.filter(p=>p.gender==='WOMEN').length,50);
-  assert.equal(products.filter(p=>p.image).length+products.filter(p=>p.image===null).length,100);
+  assert.ok(products.every(p=>typeof p.image==='string' && p.image.length>0));
+  const generated=products.filter(p=>p.image.startsWith('/product-references/'));
+  assert.equal(generated.length,45);
+  assert.equal(new Set(generated.map(p=>p.image)).size,45);
+  for(const p of generated){
+    assert.equal(p.image,'/product-references/'+p.sku+'.webp');
+    const bytes=readFileSync(new URL('../public'+p.image,import.meta.url));
+    assert.equal(bytes.toString('ascii',0,4),'RIFF');
+    assert.equal(bytes.toString('ascii',8,12),'WEBP');
+  }
   const menImages=new Set(products.filter(p=>p.gender==='MEN'&&p.image).map(p=>p.image));
   const womenImages=new Set(products.filter(p=>p.gender==='WOMEN'&&p.image).map(p=>p.image));
   assert.equal([...menImages].filter(i=>womenImages.has(i)).length,0);
@@ -48,8 +57,11 @@ test('all product data matches the backend, explicit gender categories and text 
     assert.equal(filtered.length,50);
     assert.ok(filtered.every(p=>p.gender===gender));
   }
-  assert.match(run('cardHTML(ALL_PRODUCTS.find(p=>p.image))'),/Style reference/);
-  assert.match(run('cardHTML(ALL_PRODUCTS.find(p=>!p.image))'),/Product photo pending/);
+  assert.match(run('cardHTML(ALL_PRODUCTS.find(p=>!isGeneratedReference(p.image)))'),/Style reference/);
+  assert.match(run('cardHTML(ALL_PRODUCTS.find(p=>isGeneratedReference(p.image)))'),/AI style reference/);
+  assert.match(run('productPicture(null,"Missing","product-img")'),/Product photo pending/);
+  run('state.cart=[{id:"SLK-M-004",size:"M",qty:1,image:null}];normalizeCart()');
+  assert.equal(run('state.cart[0].image'),'/product-references/SLK-M-004.webp');
 });
 test('browser-local profiles and receipts do not grant order access',async()=>{
   const {run,element}=frontend();

@@ -752,7 +752,7 @@
           price, mrp: Math.round(price * 1.45),
           sizes: ["S", "M", "L", "XL", "XXL"],
           isNew: i < 10,
-          image: STYLE_DETAILS[style].image,
+          image: STYLE_DETAILS[style].image || "/product-references/" + sku + ".webp",
           desc: productDescription(shade, style, ["S", "M", "L", "XL", "XXL"])
         });
       }
@@ -771,7 +771,7 @@
           price, mrp: Math.round(price * 1.48),
           sizes: ["XS", "S", "M", "L", "XL"],
           isNew: i < 10,
-          image: STYLE_DETAILS[style].image,
+          image: STYLE_DETAILS[style].image || "/product-references/" + sku + ".webp",
           desc: productDescription(shade, style, ["XS", "S", "M", "L", "XL"])
         });
       }
@@ -923,11 +923,15 @@
       return res;
     }
 
+    function isGeneratedReference(image) {
+      return typeof image === "string" && image.startsWith("/product-references/");
+    }
+
     function productPicture(image, name, classes, click = "") {
       const attrs = click ? ' onclick="' + click + '"' : "";
       const label = escapeHtml(name);
       if (!image) return `<div class="photo-pending ${classes}" role="img" aria-label="${label}: product photo pending"${attrs}><span>Product photo pending</span></div>`;
-      return `<img src="${escapeHtml(image)}" alt="Style reference for ${label}; actual item may differ" loading="lazy" onerror="replaceMissingProductPhoto(this)" class="${classes}"${attrs} />`;
+      return `<img src="${escapeHtml(image)}" alt="${isGeneratedReference(image) ? "AI illustration of" : "Style reference for"} ${label}; not an actual product photograph" loading="lazy" onerror="replaceMissingProductPhoto(this)" class="${classes}"${attrs} />`;
     }
 
     function replaceMissingProductPhoto(img) {
@@ -949,7 +953,7 @@
           <div>
             <div class="relative aspect-[3/4] bg-brand-sand overflow-hidden">
               ${productPicture(p.image, p.name, "product-img object-top cursor-pointer", "openProductModal('" + p.id + "')")}
-              ${p.image ? '<span data-reference-label class="absolute bottom-2 left-2 bg-white/95 text-[10px] px-2 py-1 rounded-md pointer-events-none">Style reference</span>' : ''}
+              ${p.image ? '<span data-reference-label class="absolute bottom-2 left-2 bg-white/95 text-[10px] px-2 py-1 rounded-md pointer-events-none">' + (isGeneratedReference(p.image) ? "AI style reference" : "Style reference") + '</span>' : ''}
               <div class="absolute top-2 left-2 flex flex-col gap-1 pointer-events-none">
                 ${p.isNew ? '<span class="bg-brand-obsidian text-white text-[10px] font-bold px-2 py-0.5 rounded-full">NEW</span>' : ''}
                 <span class="bg-white/95 text-emerald-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">COD</span>
@@ -1110,7 +1114,7 @@
               <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${off}% OFF</span>
             </div>
             <p class="text-xs text-brand-muted leading-relaxed">${escapeHtml(p.desc)}</p>
-            <p class="text-xs text-brand-muted">${p.image ? "Reference photo shows a similar style, not the specific listed item or colour." : "Exact product photo is pending. Please contact the store for a photo."}</p>
+            <p class="text-xs text-brand-muted">${isGeneratedReference(p.image) ? "AI-generated style illustration, not an actual product photograph. Confirm the appearance with the store before ordering." : p.image ? "Reference photo shows a similar style, not the specific listed item or colour." : "Exact product photo is pending. Please contact the store for a photo."}</p>
             <div>
               <p class="text-xs font-semibold uppercase tracking-wider mb-2">Select Size</p>
               <div class="flex flex-wrap gap-2">
@@ -1208,7 +1212,7 @@
               <h3 class="text-xs sm:text-sm font-semibold line-clamp-1">${item.name}</h3>
               <button type="button" onclick="removeCartItem(${idx})" class="text-xs text-brand-muted hover:text-rose-600">✕</button>
             </div>
-            <p class="text-[11px] text-brand-muted">Size: <strong>${item.size}</strong> • ${item.sku}</p>
+            <p class="text-[11px] text-brand-muted">Size: <strong>${item.size}</strong> • ${item.sku}${isGeneratedReference(item.image) ? " • AI style reference" : ""}</p>
             <div class="flex items-center justify-between pt-2">
               <span class="font-bold text-sm">₹${(item.price * item.qty).toLocaleString("en-IN")}</span>
               <div class="flex items-center gap-2 bg-brand-ivory border border-brand-border rounded-full px-3 py-0.5">

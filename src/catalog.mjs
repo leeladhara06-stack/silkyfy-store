@@ -99,7 +99,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-003.webp",
       "desc": "Listed colour: Sandstone Beige. A coordinated outfit style suited to relaxed holiday dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -116,7 +116,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-004.webp",
       "desc": "Listed colour: Emerald Green. A pleated trouser style for tailored, smart-casual outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -150,7 +150,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-005.webp",
       "desc": "Listed colour: Burgundy Wine. A traditional kurta-set style for celebrations and festive dressing. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -218,7 +218,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-007.webp",
       "desc": "Listed colour: Terracotta Rust. A collared polo style for everyday smart-casual outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -235,7 +235,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-007.webp",
       "desc": "Listed colour: Charcoal Grey. A blouse style to pair with tailored trousers or skirts. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -269,7 +269,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-008.webp",
       "desc": "Listed colour: Powder Blue. A blazer style to wear with tailored trousers or a dress. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -320,7 +320,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-010.webp",
       "desc": "Listed colour: Charcoal Grey. A chikankari-style kurta for traditional and everyday ethnic outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -422,7 +422,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-013.webp",
       "desc": "Listed colour: Ivory. A bomber jacket style for casual layering over a tee. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -456,7 +456,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-014.webp",
       "desc": "Listed colour: Midnight Black. A relaxed trouser style suited to easygoing daytime outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -473,7 +473,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-014.webp",
       "desc": "Listed colour: Burgundy Wine. A square-neck dress style for daytime and casual occasion outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -490,7 +490,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-015.webp",
       "desc": "Listed colour: Royal Navy. A Nehru-vest set style to wear for festive or formal ethnic occasions. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -524,7 +524,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-016.webp",
       "desc": "Listed colour: Emerald Green. A resort-collar shirt style for holiday and relaxed warm-weather outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -541,7 +541,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-016.webp",
       "desc": "Listed colour: Terracotta Rust. A high-rise denim style for casual everyday outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -558,7 +558,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-017.webp",
       "desc": "Listed colour: Burgundy Wine. A casual Henley tee style to wear with jeans or lounge trousers. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -643,7 +643,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-019.webp",
       "desc": "Listed colour: Charcoal Grey. A coordinated vest and wide-leg trouser style for smart-casual dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -660,7 +660,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-020.webp",
       "desc": "Listed colour: Olive Sage. A festive kurta style for traditional celebrations. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -694,7 +694,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-021.webp",
       "desc": "Listed colour: Pearl White. An evening shirt style to pair with dress trousers for a polished finish. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -728,7 +728,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-022.webp",
       "desc": "Listed colour: Charcoal Grey. A polo style for casual sporting-inspired and weekend outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -762,7 +762,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-023.webp",
       "desc": "Listed colour: Powder Blue. A tuxedo blazer style for formal evening occasions. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -779,7 +779,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-023.webp",
       "desc": "Listed colour: Midnight Black. A coordinated outfit style suited to relaxed holiday dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -796,7 +796,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-024.webp",
       "desc": "Listed colour: Champagne Gold. A formal trouser style for wearing with a shirt or matching jacket. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -830,7 +830,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-025.webp",
       "desc": "Listed colour: Ivory. A traditional kurta style to pair with ethnic trousers. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -915,7 +915,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-027.webp",
       "desc": "Listed colour: Sandstone Beige. A blouse style to pair with tailored trousers or skirts. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -949,7 +949,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-028.webp",
       "desc": "Listed colour: Terracotta Rust. A blazer style to wear with tailored trousers or a dress. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -966,7 +966,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-029.webp",
       "desc": "Listed colour: Burgundy Wine. A pleated trouser style for tailored, smart-casual outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1000,7 +1000,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-030.webp",
       "desc": "Listed colour: Sandstone Beige. A traditional kurta-set style for celebrations and festive dressing. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1068,7 +1068,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-032.webp",
       "desc": "Listed colour: Olive Sage. A collared polo style for everyday smart-casual outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1153,7 +1153,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-034.webp",
       "desc": "Listed colour: Ivory. A square-neck dress style for daytime and casual occasion outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1170,7 +1170,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-035.webp",
       "desc": "Listed colour: Powder Blue. A chikankari-style kurta for traditional and everyday ethnic outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1221,7 +1221,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-036.webp",
       "desc": "Listed colour: Royal Navy. A high-rise denim style for casual everyday outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1272,7 +1272,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-038.webp",
       "desc": "Listed colour: Midnight Black. A bomber jacket style for casual layering over a tee. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1306,7 +1306,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-039.webp",
       "desc": "Listed colour: Royal Navy. A relaxed trouser style suited to easygoing daytime outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1323,7 +1323,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-039.webp",
       "desc": "Listed colour: Sandstone Beige. A coordinated vest and wide-leg trouser style for smart-casual dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1340,7 +1340,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-040.webp",
       "desc": "Listed colour: Emerald Green. A Nehru-vest set style to wear for festive or formal ethnic occasions. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1374,7 +1374,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-041.webp",
       "desc": "Listed colour: Burgundy Wine. A resort-collar shirt style for holiday and relaxed warm-weather outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1408,7 +1408,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-042.webp",
       "desc": "Listed colour: Sandstone Beige. A casual Henley tee style to wear with jeans or lounge trousers. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1459,7 +1459,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-043.webp",
       "desc": "Listed colour: Charcoal Grey. A coordinated outfit style suited to relaxed holiday dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1510,7 +1510,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-045.webp",
       "desc": "Listed colour: Pearl White. A festive kurta style for traditional celebrations. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1544,7 +1544,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-046.webp",
       "desc": "Listed colour: Charcoal Grey. An evening shirt style to pair with dress trousers for a polished finish. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1578,7 +1578,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-047.webp",
       "desc": "Listed colour: Powder Blue. A polo style for casual sporting-inspired and weekend outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1595,7 +1595,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-047.webp",
       "desc": "Listed colour: Midnight Black. A blouse style to pair with tailored trousers or skirts. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1612,7 +1612,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-048.webp",
       "desc": "Listed colour: Champagne Gold. A tuxedo blazer style for formal evening occasions. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1629,7 +1629,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-W-048.webp",
       "desc": "Listed colour: Royal Navy. A blazer style to wear with tailored trousers or a dress. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1646,7 +1646,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-049.webp",
       "desc": "Listed colour: Ivory. A formal trouser style for wearing with a shirt or matching jacket. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1680,7 +1680,7 @@ export const catalog = {
         "XL",
         "XXL"
       ],
-      "image": null,
+      "image": "/product-references/SLK-M-050.webp",
       "desc": "Listed colour: Midnight Black. A traditional kurta style to pair with ethnic trousers. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {

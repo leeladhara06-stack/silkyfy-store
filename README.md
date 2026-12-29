@@ -110,8 +110,9 @@ stop new purchases while existing production payments reconcile.
 - The 100 existing product listings retain their IDs, prices, colours and size
   selections. The catalog no longer rotates randomly through stock photos or
   fabric claims. Reviewed existing photos are assigned to garment styles and
-  marked as references; where no suitable reference exists, the storefront
-  shows a photo-pending state. The client must supply actual SKU-specific
+  marked as references; the 45 remaining listings use locally hosted, distinct
+  AI-generated garment illustrations, explicitly labeled AI style references.
+  These are not actual product photographs. The client must supply actual SKU-specific
   product photographs, verified fabric specifications, sizing and care details
   before the catalog can be considered complete. Do not pass off the existing
   stock photos as actual inventory.
