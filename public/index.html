@@ -58,6 +58,7 @@
       object-fit: cover;
       transition: transform 0.4s ease;
     }
+    .photo-pending { display:flex; align-items:center; justify-content:center; background:#ede9e0; color:#6b665b; min-height:3rem; text-align:center; padding:0.5rem; font-size:0.75rem; }
     .product-card:hover .product-img { transform: scale(1.04); }
     .catalog-grid {
       display: grid;
@@ -280,17 +281,7 @@
           <p id="g_id_status" class="hidden text-[11px] text-amber-700 text-center"></p>
         </div>
 
-        <div class="relative text-center text-[11px] text-brand-muted">
-          <span class="bg-white px-3 relative z-10">or save delivery details for COD</span>
-          <div class="border-t border-brand-border absolute inset-x-0 top-1/2"></div>
-        </div>
-
-        <form onsubmit="submitMemberLogin(event)" class="space-y-3 text-sm">
-          <input type="text" id="loginName" required placeholder="Full Name" class="w-full border border-brand-border rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-gold" />
-          <input type="email" id="loginEmail" required placeholder="Email Address" class="w-full border border-brand-border rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-gold" />
-          <input type="tel" id="loginPhone" required pattern="[0-9]{10}" placeholder="10-Digit Mobile Number" class="w-full border border-brand-border rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-gold" />
-          <button type="submit" class="w-full bg-brand-obsidian hover:bg-slate-800 text-white font-semibold py-3 rounded-full text-sm">Save Local Profile</button>
-        </form>
+        <p class="text-xs text-brand-muted text-center">Sign in with your Google account before placing any order, including Cash on Delivery. You can browse and add items to your cart without signing in.</p>
       </div>
     </section>
 
@@ -341,7 +332,7 @@
         </div>
         <form onsubmit="saveUserSettings(event)" class="space-y-4 text-sm">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div><label class="block text-xs font-semibold mb-1">Full Name</label><input type="text" id="setFullName" class="w-full border border-brand-border rounded-xl px-3.5 py-2.5" /></div>
+            <div><label class="block text-xs font-semibold mb-1">Full Name</label><input type="text" id="setFullName" readonly class="w-full border border-brand-border rounded-xl px-3.5 py-2.5" /></div>
             <div><label class="block text-xs font-semibold mb-1">Phone Number</label><input type="tel" id="setPhone" pattern="[0-9]{10}" class="w-full border border-brand-border rounded-xl px-3.5 py-2.5" /></div>
           </div>
           <div><label class="block text-xs font-semibold mb-1">Default Delivery Address</label><textarea id="setAddress" rows="2" class="w-full border border-brand-border rounded-xl px-3.5 py-2.5"></textarea></div>
@@ -423,8 +414,8 @@
 
         <div id="orderSuccessBox" class="hidden max-w-2xl mx-auto bg-white rounded-3xl border border-brand-border p-8 text-center space-y-5">
           <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto"><i data-lucide="check-circle-2" class="w-8 h-8"></i></div>
-          <h2 class="font-editorial text-4xl font-bold">COD Order Prepared</h2>
-          <p class="text-sm text-brand-muted">Share your receipt with the store on WhatsApp for COD order confirmation.</p>
+          <h2 class="font-editorial text-4xl font-bold">COD Order Received</h2>
+          <p class="text-sm text-brand-muted">Your order is saved. Share the receipt with the store on WhatsApp for confirmation and fulfilment.</p>
           <div id="orderReceiptBox" class="text-left bg-brand-ivory border border-brand-border rounded-2xl p-5 text-xs sm:text-sm space-y-2"></div>
           <div class="flex flex-wrap justify-center gap-3">
             <button type="button" onclick="shareOrderWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-full text-xs font-semibold">Share on WhatsApp</button>
@@ -454,7 +445,7 @@
           <a href="#/shop" onclick="navigateTo('/shop'); return false;" class="text-xs sm:text-sm font-semibold underline">← Back to Shop</a>
         </div>
         <div id="onlineOrdersList" class="space-y-4"></div>
-        <div class="border-t border-brand-border pt-4"><h2 class="text-lg font-semibold">COD receipts on this device</h2></div>
+        <div class="border-t border-brand-border pt-4"><h2 class="text-lg font-semibold">Cash on Delivery orders</h2></div>
         <div id="ordersList" class="space-y-4"></div>
       </div>
     </section>
@@ -650,8 +641,7 @@
       "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=720&q=85",
       "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=720&q=85",
       "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=720&q=85",
-      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=720&q=85",
-      "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=720&q=85"
+      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=720&q=85"
     ];
 
     const WOMEN_PHOTOS = [
@@ -673,22 +663,77 @@
       "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=720&q=85"
     ];
 
+    const WOMEN_KURTA_REFERENCE = "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=720&q=85";
+
     const COLORS = ["Ivory", "Midnight Black", "Royal Navy", "Emerald Green", "Burgundy Wine", "Sandstone Beige", "Terracotta Rust", "Olive Sage", "Pearl White", "Charcoal Grey", "Powder Blue", "Champagne Gold"];
 
     const MEN_GROUPS = [
-      { sub: "Men's Shirts", styles: ["Pure Linen Casual Shirt", "Oxford Button-Down Shirt", "Supima Formal Shirt", "Resort Collar Shirt", "Satin Evening Shirt"], fabrics: ["100% European Flax Linen", "Combed Oxford Cotton", "100% Supima Cotton"], prices: [1199, 1399, 1599, 1299, 1699] },
-      { sub: "Men's Tees & Polos", styles: ["Mercerized Crew-Neck Tee", "Knitted Collar Polo", "Oversized Street Tee", "Waffle Henley Tee", "Pique Golf Polo"], fabrics: ["220 GSM Supima Cotton", "Combed Pique Knit", "Organic Ring-Spun Cotton"], prices: [799, 999, 899, 1099, 1199] },
-      { sub: "Men's Blazers & Outerwear", styles: ["Tailored Linen Blazer", "Wool-Blend Suit Jacket", "Minimalist Bomber Jacket", "Selvedge Denim Jacket", "Evening Tuxedo Blazer"], fabrics: ["75% Linen, 25% Cotton", "Merino Wool Blend", "13oz Selvedge Denim"], prices: [2899, 3499, 2599, 2299, 3999] },
-      { sub: "Men's Trousers & Denim", styles: ["Pleated Gurkha Trousers", "Stretch Chino Trousers", "Relaxed Linen Pants", "Slim-Fit Selvedge Jeans", "Formal Suit Trousers"], fabrics: ["98% Cotton, 2% Elastane", "100% Pure Linen", "12oz Ring-Spun Denim"], prices: [1399, 1599, 1499, 1899, 1699] },
-      { sub: "Men's Ethnic", styles: ["Banarasi Silk Kurta Set", "Chikankari Cotton Kurta", "Jacquard Nehru Vest Set", "Raw Silk Festive Kurta", "Handloom Tussar Kurta"], fabrics: ["Silk Blend", "Breathable Mulmul Cotton", "Woven Jacquard"], prices: [1799, 1499, 2199, 2499, 1599] }
+      { sub: "Men's Shirts", styles: ["Pure Linen Casual Shirt", "Oxford Button-Down Shirt", "Supima Formal Shirt", "Resort Collar Shirt", "Satin Evening Shirt"], prices: [1199, 1399, 1599, 1299, 1699] },
+      { sub: "Men's Tees & Polos", styles: ["Mercerized Crew-Neck Tee", "Knitted Collar Polo", "Oversized Street Tee", "Waffle Henley Tee", "Pique Golf Polo"], prices: [799, 999, 899, 1099, 1199] },
+      { sub: "Men's Blazers & Outerwear", styles: ["Tailored Linen Blazer", "Wool-Blend Suit Jacket", "Minimalist Bomber Jacket", "Selvedge Denim Jacket", "Evening Tuxedo Blazer"], prices: [2899, 3499, 2599, 2299, 3999] },
+      { sub: "Men's Trousers & Denim", styles: ["Pleated Gurkha Trousers", "Stretch Chino Trousers", "Relaxed Linen Pants", "Slim-Fit Selvedge Jeans", "Formal Suit Trousers"], prices: [1399, 1599, 1499, 1899, 1699] },
+      { sub: "Men's Ethnic", styles: ["Banarasi Silk Kurta Set", "Chikankari Cotton Kurta", "Jacquard Nehru Vest Set", "Raw Silk Festive Kurta", "Handloom Tussar Kurta"], prices: [1799, 1499, 2199, 2499, 1599] }
     ];
 
     const WOMEN_GROUPS = [
-      { sub: "Women's Kurtas & Ethnic", styles: ["Kanjeevaram Silk Saree", "Anarkali Gota Suit Set", "Chanderi Embroidered Kurta", "Mulmul Block-Print Kurti", "Organza Floral Saree"], fabrics: ["Art Silk Blend", "Pure Chanderi Silk", "Handspun Mulmul Cotton"], prices: [1899, 2199, 1699, 1299, 2499] },
-      { sub: "Women's Dresses & Gowns", styles: ["Silk Satin Midi Dress", "Pleated Georgette Maxi", "Floral Wrap Midi Dress", "Square-Neck Linen Dress", "Evening Cocktail Gown"], fabrics: ["Viscose Satin", "Crinkle Georgette", "European Flax Linen"], prices: [1599, 1899, 1499, 1699, 2599] },
-      { sub: "Women's Tops & Co-ords", styles: ["Linen Resort Co-ord Set", "Mulberry Satin Blouse", "Poplin Puff-Sleeve Shirt", "Schiffli Cotton Top", "Vest & Wide-Leg Co-ord"], fabrics: ["Modal Satin", "Crisp Cotton Poplin", "Linen-Cotton Blend"], prices: [1499, 1199, 1099, 999, 1799] },
-      { sub: "Women's Blazers & Trousers", styles: ["High-Waist Palazzo Pants", "Power Linen Blazer", "Wide-Leg Linen Trousers", "High-Rise Vintage Jeans", "Tailored Cigarette Pants"], fabrics: ["Breathable Linen", "Fluid Crepe Viscose", "Comfort Stretch Denim"], prices: [1399, 2299, 1499, 1799, 1299] }
+      { sub: "Women's Kurtas & Ethnic", styles: ["Kanjeevaram Silk Saree", "Anarkali Gota Suit Set", "Chanderi Embroidered Kurta", "Mulmul Block-Print Kurti", "Organza Floral Saree"], prices: [1899, 2199, 1699, 1299, 2499] },
+      { sub: "Women's Dresses & Gowns", styles: ["Silk Satin Midi Dress", "Pleated Georgette Maxi", "Floral Wrap Midi Dress", "Square-Neck Linen Dress", "Evening Cocktail Gown"], prices: [1599, 1899, 1499, 1699, 2599] },
+      { sub: "Women's Tops & Co-ords", styles: ["Linen Resort Co-ord Set", "Mulberry Satin Blouse", "Poplin Puff-Sleeve Shirt", "Schiffli Cotton Top", "Vest & Wide-Leg Co-ord"], prices: [1499, 1199, 1099, 999, 1799] },
+      { sub: "Women's Blazers & Trousers", styles: ["High-Waist Palazzo Pants", "Power Linen Blazer", "Wide-Leg Linen Trousers", "High-Rise Vintage Jeans", "Tailored Cigarette Pants"], prices: [1399, 2299, 1499, 1799, 1299] }
     ];
+
+    // Reviewed reference imagery, explicitly assigned to garment styles; no random rotation.
+    const STYLE_DETAILS = {
+      "Pure Linen Casual Shirt": { image: MEN_PHOTOS[0], description: "A casual shirt style for relaxed daytime outfits; pair with chinos or shorts." },
+      "Oxford Button-Down Shirt": { image: MEN_PHOTOS[1], description: "An Oxford button-down style for smart-casual outfits; wear with chinos or tailored trousers." },
+      "Supima Formal Shirt": { image: MEN_PHOTOS[3], description: "A formal shirt style suited to office wear or a suit-and-tie ensemble." },
+      "Resort Collar Shirt": { image: null, description: "A resort-collar shirt style for holiday and relaxed warm-weather outfits." },
+      "Satin Evening Shirt": { image: null, description: "An evening shirt style to pair with dress trousers for a polished finish." },
+      "Mercerized Crew-Neck Tee": { image: MEN_PHOTOS[6], description: "A classic crew-neck tee style to pair with jeans or casual trousers." },
+      "Knitted Collar Polo": { image: null, description: "A collared polo style for everyday smart-casual outfits." },
+      "Oversized Street Tee": { image: MEN_PHOTOS[7], description: "An oversized tee style for relaxed streetwear and layered looks." },
+      "Waffle Henley Tee": { image: null, description: "A casual Henley tee style to wear with jeans or lounge trousers." },
+      "Pique Golf Polo": { image: null, description: "A polo style for casual sporting-inspired and weekend outfits." },
+      "Tailored Linen Blazer": { image: MEN_PHOTOS[10], description: "A tailored blazer style to pair with dress trousers or smart-casual separates." },
+      "Wool-Blend Suit Jacket": { image: MEN_PHOTOS[8], description: "A suit-jacket style for smart office and occasion ensembles." },
+      "Minimalist Bomber Jacket": { image: null, description: "A bomber jacket style for casual layering over a tee." },
+      "Selvedge Denim Jacket": { image: MEN_PHOTOS[12], description: "A denim jacket style for everyday layering with casual separates." },
+      "Evening Tuxedo Blazer": { image: null, description: "A tuxedo blazer style for formal evening occasions." },
+      "Pleated Gurkha Trousers": { image: null, description: "A pleated trouser style for tailored, smart-casual outfits." },
+      "Stretch Chino Trousers": { image: MEN_PHOTOS[12], description: "A chino trouser style for pairing with casual shirts and polos." },
+      "Relaxed Linen Pants": { image: null, description: "A relaxed trouser style suited to easygoing daytime outfits." },
+      "Slim-Fit Selvedge Jeans": { image: MEN_PHOTOS[13], description: "A slim-leg denim style for everyday outfits with shirts and tees." },
+      "Formal Suit Trousers": { image: null, description: "A formal trouser style for wearing with a shirt or matching jacket." },
+      "Banarasi Silk Kurta Set": { image: null, description: "A traditional kurta-set style for celebrations and festive dressing." },
+      "Chikankari Cotton Kurta": { image: null, description: "A chikankari-style kurta for traditional and everyday ethnic outfits." },
+      "Jacquard Nehru Vest Set": { image: null, description: "A Nehru-vest set style to wear for festive or formal ethnic occasions." },
+      "Raw Silk Festive Kurta": { image: null, description: "A festive kurta style for traditional celebrations." },
+      "Handloom Tussar Kurta": { image: null, description: "A traditional kurta style to pair with ethnic trousers." },
+      "Kanjeevaram Silk Saree": { image: WOMEN_PHOTOS[0], description: "A traditional saree style for celebrations, ceremonies and festive outfits." },
+      "Anarkali Gota Suit Set": { image: WOMEN_PHOTOS[1], description: "An Anarkali suit-set style for festive and occasion dressing." },
+      "Chanderi Embroidered Kurta": { image: WOMEN_KURTA_REFERENCE, description: "An embroidered kurta style to pair with ethnic trousers or a dupatta." },
+      "Mulmul Block-Print Kurti": { image: WOMEN_KURTA_REFERENCE, description: "A block-print kurti style suited to everyday ethnic outfits." },
+      "Organza Floral Saree": { image: WOMEN_PHOTOS[2], description: "A floral saree style to wear for special occasions." },
+      "Silk Satin Midi Dress": { image: WOMEN_PHOTOS[4], description: "A midi-length dress style for daytime occasions and dressed-up outfits." },
+      "Pleated Georgette Maxi": { image: WOMEN_PHOTOS[5], description: "A maxi-length dress style for occasions or relaxed dressy outfits." },
+      "Floral Wrap Midi Dress": { image: WOMEN_PHOTOS[8], description: "A floral wrap-dress style to pair with flats or heels." },
+      "Square-Neck Linen Dress": { image: null, description: "A square-neck dress style for daytime and casual occasion outfits." },
+      "Evening Cocktail Gown": { image: WOMEN_PHOTOS[7], description: "A gown style for evening events and special occasions." },
+      "Linen Resort Co-ord Set": { image: null, description: "A coordinated outfit style suited to relaxed holiday dressing." },
+      "Mulberry Satin Blouse": { image: null, description: "A blouse style to pair with tailored trousers or skirts." },
+      "Poplin Puff-Sleeve Shirt": { image: WOMEN_PHOTOS[10], description: "A puff-sleeve shirt style for casual or smart-casual separates." },
+      "Schiffli Cotton Top": { image: WOMEN_PHOTOS[10], description: "A Schiffli-style top to pair with jeans, skirts or trousers." },
+      "Vest & Wide-Leg Co-ord": { image: null, description: "A coordinated vest and wide-leg trouser style for smart-casual dressing." },
+      "High-Waist Palazzo Pants": { image: WOMEN_PHOTOS[13], description: "A high-waisted, wide-leg trouser style for relaxed or dressy outfits." },
+      "Power Linen Blazer": { image: null, description: "A blazer style to wear with tailored trousers or a dress." },
+      "Wide-Leg Linen Trousers": { image: WOMEN_PHOTOS[13], description: "A wide-leg trouser style to pair with a shirt or fitted top." },
+      "High-Rise Vintage Jeans": { image: null, description: "A high-rise denim style for casual everyday outfits." },
+      "Tailored Cigarette Pants": { image: WOMEN_PHOTOS[12], description: "A tapered trouser style to pair with blouses or smart-casual separates." },
+    };
+
+    function productDescription(shade, style, sizes) {
+      return "Listed colour: " + shade + ". " + STYLE_DETAILS[style].description + " Listed sizes: " + sizes.join(", ") + ". Contact the store to confirm exact fabric, measurements and care instructions before ordering.";
+    }
 
     function buildCatalog100() {
       const list = [];
@@ -705,11 +750,10 @@
           name: `${shade} ${style}`,
           gender: "MEN", genderLabel: "Men's Wear", subCategory: g.sub,
           price, mrp: Math.round(price * 1.45),
-          fabric: g.fabrics[i % g.fabrics.length],
           sizes: ["S", "M", "L", "XL", "XXL"],
           isNew: i < 10,
-          image: MEN_PHOTOS[i % MEN_PHOTOS.length],
-          desc: `Tailored by ${COMPANY.name} in ${shade.toLowerCase()}. Crafted for all-day comfort and eligible for 100% Cash on Delivery.`
+          image: STYLE_DETAILS[style].image,
+          desc: productDescription(shade, style, ["S", "M", "L", "XL", "XXL"])
         });
       }
       let wCount = 1;
@@ -725,11 +769,10 @@
           name: `${shade} ${style}`,
           gender: "WOMEN", genderLabel: "Women's Wear", subCategory: g.sub,
           price, mrp: Math.round(price * 1.48),
-          fabric: g.fabrics[i % g.fabrics.length],
           sizes: ["XS", "S", "M", "L", "XL"],
           isNew: i < 10,
-          image: WOMEN_PHOTOS[i % WOMEN_PHOTOS.length],
-          desc: `Designed by ${COMPANY.name} with a refined drape in ${shade.toLowerCase()}. Ships pan-India with 7-day easy exchange.`
+          image: STYLE_DETAILS[style].image,
+          desc: productDescription(shade, style, ["XS", "S", "M", "L", "XL"])
         });
       }
       const mixed = [];
@@ -757,11 +800,11 @@
       search: "",
       sort: "featured",
       limit: COMPANY.perPage,
-      user: JSON.parse(localStorage.getItem("slk_user") || "null"),
+      user: null,
       prefs: JSON.parse(localStorage.getItem("slk_prefs") || "{}"),
       cart: JSON.parse(localStorage.getItem("slk_cart") || "[]"),
       wishlist: JSON.parse(localStorage.getItem("slk_wish") || "[]"),
-      orders: JSON.parse(localStorage.getItem("slk_orders") || "[]"),
+      orders: [],
       tickets: JSON.parse(localStorage.getItem("slk_tickets") || "[]"),
       modalSize: "M",
       latestOrder: null
@@ -781,11 +824,11 @@
     }
 
     function persist() {
-      localStorage.setItem("slk_user", JSON.stringify(verifiedUser ? null : state.user));
+      localStorage.removeItem("slk_user");
       localStorage.setItem("slk_prefs", JSON.stringify(state.prefs));
       localStorage.setItem("slk_cart", JSON.stringify(state.cart));
       localStorage.setItem("slk_wish", JSON.stringify(state.wishlist));
-      localStorage.setItem("slk_orders", JSON.stringify(state.orders));
+      // Order history is read from the authenticated backend, never from localStorage.
       localStorage.setItem("slk_tickets", JSON.stringify(state.tickets));
       updateBadges();
       updateHeaderAuth();
@@ -870,7 +913,7 @@
         if (state.subCategory !== "ALL" && p.subCategory !== state.subCategory) return false;
         if (state.search) {
           const q = state.search.toLowerCase();
-          if (!(p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || p.subCategory.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q))) return false;
+          if (!(p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || p.subCategory.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))) return false;
         }
         return true;
       });
@@ -880,6 +923,24 @@
       return res;
     }
 
+    function productPicture(image, name, classes, click = "") {
+      const attrs = click ? ' onclick="' + click + '"' : "";
+      const label = escapeHtml(name);
+      if (!image) return `<div class="photo-pending ${classes}" role="img" aria-label="${label}: product photo pending"${attrs}><span>Product photo pending</span></div>`;
+      return `<img src="${escapeHtml(image)}" alt="Style reference for ${label}; actual item may differ" loading="lazy" onerror="replaceMissingProductPhoto(this)" class="${classes}"${attrs} />`;
+    }
+
+    function replaceMissingProductPhoto(img) {
+      const placeholder = document.createElement("div");
+      placeholder.className = "photo-pending " + img.className;
+      placeholder.textContent = "Product photo pending";
+      if (img.getAttribute("onclick")) placeholder.setAttribute("onclick", img.getAttribute("onclick"));
+      placeholder.setAttribute("role","img");
+      placeholder.setAttribute("aria-label","Product photo pending");
+      img.parentElement?.querySelector("[data-reference-label]")?.remove();
+      img.replaceWith(placeholder);
+    }
+
     function cardHTML(p) {
       const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
       const wished = state.wishlist.includes(p.id);
@@ -887,7 +948,8 @@
         <article class="product-card">
           <div>
             <div class="relative aspect-[3/4] bg-brand-sand overflow-hidden">
-              <img src="${p.image}" alt="${p.name}" loading="lazy" onclick="openProductModal('${p.id}')" class="product-img object-top cursor-pointer" />
+              ${productPicture(p.image, p.name, "product-img object-top cursor-pointer", "openProductModal('" + p.id + "')")}
+              ${p.image ? '<span data-reference-label class="absolute bottom-2 left-2 bg-white/95 text-[10px] px-2 py-1 rounded-md pointer-events-none">Style reference</span>' : ''}
               <div class="absolute top-2 left-2 flex flex-col gap-1 pointer-events-none">
                 ${p.isNew ? '<span class="bg-brand-obsidian text-white text-[10px] font-bold px-2 py-0.5 rounded-full">NEW</span>' : ''}
                 <span class="bg-white/95 text-emerald-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">COD</span>
@@ -947,7 +1009,12 @@
     }
 
     function setCategory(cat) {
-      state.category = cat;
+      state.category = ["ALL","MEN","WOMEN","NEW"].includes(cat) ? cat : "ALL";
+      const select = document.getElementById("subCategorySelect");
+      const allowed = new Set(ALL_PRODUCTS.filter(p => state.category === "MEN" || state.category === "WOMEN" ? p.gender === state.category : true).map(p => p.subCategory));
+      select.innerHTML = '<option value="ALL">All Sub-Categories</option>' + [...allowed].map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+      if (!allowed.has(state.subCategory)) state.subCategory = "ALL";
+      select.value = state.subCategory;
       state.limit = COMPANY.perPage;
       document.querySelectorAll(".cat-pill").forEach(btn => {
         btn.className = btn.dataset.pill === cat
@@ -1027,7 +1094,7 @@
       document.getElementById("productModalContent").innerHTML = `
         <div class="bg-brand-sand p-4 flex items-center justify-center">
           <div class="aspect-[3/4] w-full rounded-xl overflow-hidden bg-white">
-            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover object-top" />
+            ${productPicture(p.image, p.name, "w-full h-full object-cover object-top")}
           </div>
         </div>
         <div class="p-6 flex flex-col justify-between space-y-5">
@@ -1042,7 +1109,8 @@
               <span class="text-sm text-brand-muted line-through">₹${p.mrp.toLocaleString("en-IN")}</span>
               <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${off}% OFF</span>
             </div>
-            <p class="text-xs text-brand-muted leading-relaxed">${p.desc}</p>
+            <p class="text-xs text-brand-muted leading-relaxed">${escapeHtml(p.desc)}</p>
+            <p class="text-xs text-brand-muted">${p.image ? "Reference photo shows a similar style, not the specific listed item or colour." : "Exact product photo is pending. Please contact the store for a photo."}</p>
             <div>
               <p class="text-xs font-semibold uppercase tracking-wider mb-2">Select Size</p>
               <div class="flex flex-wrap gap-2">
@@ -1050,7 +1118,6 @@
               </div>
             </div>
             <div class="p-3 rounded-xl bg-brand-ivory border border-brand-border text-xs text-brand-muted space-y-1">
-              <p><strong class="text-brand-obsidian">Fabric:</strong> ${p.fabric}</p>
               <p><strong class="text-brand-obsidian">Marketed By:</strong> ${COMPANY.name}, New Delhi - 110059</p>
             </div>
           </div>
@@ -1135,7 +1202,7 @@
 
       listEl.innerHTML = state.cart.map((item, idx) => `
         <div class="bg-white rounded-2xl border border-brand-border p-4 flex gap-4 items-center">
-          <img src="${item.image}" alt="${item.name}" class="w-16 h-20 rounded-xl object-cover object-top bg-brand-sand shrink-0" />
+          ${productPicture(item.image, item.name, "w-16 h-20 rounded-xl object-cover object-top bg-brand-sand shrink-0")}
           <div class="flex-1 min-w-0">
             <div class="flex justify-between gap-2">
               <h3 class="text-xs sm:text-sm font-semibold line-clamp-1">${item.name}</h3>
@@ -1165,40 +1232,54 @@
       showToast("Autofilled saved address");
     }
 
-    function submitCodOrder(e) {
+    async function submitCodOrder(e) {
       e.preventDefault();
+      if (!verifiedUser) { signInForCheckout(); return; }
+      if (checkoutBusy) return;
+      normalizeCart();
       if (!state.cart.length) return;
-      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const ship = subtotal >= COMPANY.freeShipThreshold ? 0 : COMPANY.shipFee;
-      const order = {
-        orderId: `SLK-2026-${Math.floor(100000 + Math.random() * 900000)}`,
-        date: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
-        customer: {
-          name: document.getElementById("coName").value.trim(),
-          phone: document.getElementById("coPhone").value.trim(),
-          address: document.getElementById("coAddress").value.trim(),
-          city: document.getElementById("coCity").value.trim(),
-          pincode: document.getElementById("coPincode").value.trim(),
-          state: document.getElementById("coState").value.trim()
-        },
-        items: [...state.cart],
-        total: subtotal + ship,
-        status: "COD receipt — send to store"
-      };
-      state.latestOrder = order;
-      state.orders.unshift(order);
-      state.cart = [];
-      persist();
+      const items = state.cart.map(({id,size,qty}) => ({id,size,qty}));
+      const subtotal = state.cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+      const amountMinor = (subtotal+(subtotal>=COMPANY.freeShipThreshold?0:COMPANY.shipFee))*100;
+      const customer = {name:document.getElementById("coName").value.trim(),phone:document.getElementById("coPhone").value.trim(),
+        address:document.getElementById("coAddress").value.trim(),city:document.getElementById("coCity").value.trim(),
+        pincode:document.getElementById("coPincode").value.trim(),state:document.getElementById("coState").value.trim()};
+      checkoutBusy = true;
+      updatePaymentChoice();
+      setCheckoutMessage("Saving your COD order…");
+      try {
+        const signature = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify({account:verifiedUser.email,items,customer,amountMinor}))))).map(b=>b.toString(16).padStart(2,"0")).join("");
+        let attempt;
+        try { attempt=JSON.parse(sessionStorage.getItem("slk_cod_attempt")||"null"); } catch {}
+        if (!attempt || attempt.signature!==signature) attempt={signature,key:crypto.randomUUID()};
+        sessionStorage.setItem("slk_cod_attempt",JSON.stringify(attempt));
+        const result=await api("/api/checkout/cod",{method:"POST",body:{items,customer,amountMinor,key:attempt.key,acceptedTerms:document.getElementById("checkoutTerms").checked}});
+        const order = result.order;
+        if (!order || !order.orderId) throw new Error("Order status is unknown. Check My Orders before retrying.");
+        state.latestOrder = order;
+        state.cart = [];
+        sessionStorage.removeItem("slk_cod_attempt");
+        persist();
+        document.getElementById("orderReceiptBox").innerHTML = `
+          <p><strong>Order ID:</strong> <span class="font-mono">${escapeHtml(order.orderId)}</span></p>
+          <p><strong>Customer:</strong> ${escapeHtml(order.customer.name)} (+91 ${escapeHtml(order.customer.phone)})</p>
+          <p><strong>Address:</strong> ${escapeHtml(order.customer.address)}, ${escapeHtml(order.customer.city)}, ${escapeHtml(order.customer.state)} - ${escapeHtml(order.customer.pincode)}</p>
+          <p><strong>Total Payable (COD):</strong> ₹${escapeHtml(Number(order.total).toLocaleString("en-IN"))}</p>
+        `;
+        document.getElementById("cartPageContent").classList.add("hidden");
+        document.getElementById("orderSuccessBox").classList.remove("hidden");
+        setCheckoutMessage("");
+        showToast("COD order saved. Share it with the store for confirmation.");
+      } catch (err) { handleCheckoutError(err); }
+      finally { checkoutBusy=false;updatePaymentChoice(); }
+    }
 
-      document.getElementById("orderReceiptBox").innerHTML = `
-        <p><strong>Order ID:</strong> <span class="font-mono">${escapeHtml(order.orderId)}</span></p>
-        <p><strong>Customer:</strong> ${escapeHtml(order.customer.name)} (+91 ${escapeHtml(order.customer.phone)})</p>
-        <p><strong>Address:</strong> ${escapeHtml(order.customer.address)}, ${escapeHtml(order.customer.city)}, ${escapeHtml(order.customer.state)} - ${escapeHtml(order.customer.pincode)}</p>
-        <p><strong>Total Payable (COD):</strong> ₹${escapeHtml(Number(order.total).toLocaleString("en-IN"))}</p>
-      `;
-      document.getElementById("cartPageContent").classList.add("hidden");
-      document.getElementById("orderSuccessBox").classList.remove("hidden");
-      showToast("COD receipt prepared. Share it with the store.");
+    function handleCheckoutError(err) {
+      if (err.status === 401) {
+        verifiedUser = null; state.user = null; state.orders = []; state.latestOrder = null;
+        updateHeaderAuth(); signInForCheckout();
+        showToast("Your session expired. Please sign in again.");
+      } else setCheckoutMessage(err.message);
     }
 
     function formatOrderText(o) {
@@ -1207,12 +1288,12 @@
     }
 
     function shareOrderWhatsApp() {
-      if (!state.latestOrder) return;
+      if (!verifiedUser || !state.latestOrder) return;
       window.open(`https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(formatOrderText(state.latestOrder))}`, "_blank");
     }
 
     function copyOrderReceipt() {
-      if (!state.latestOrder) return;
+      if (!verifiedUser || !state.latestOrder) return;
       const ta = document.createElement("textarea");
       ta.value = formatOrderText(state.latestOrder);
       document.body.appendChild(ta);
@@ -1224,6 +1305,7 @@
 
     let verifiedUser = null;
     let onlineAvailable = false;
+    let sessionReady = false;
     let returnAfterGoogle = "/profile";
     let googleInitializing = false;
     let checkoutBusy = false;
@@ -1236,8 +1318,8 @@
         ...(options.body ? {body: JSON.stringify(options.body)} : {})
       });
       let data;
-      try { data = await response.json(); } catch (_) { throw new Error("Secure payment service is unavailable."); }
-      if (!response.ok) throw new Error(data.error || "Unable to complete the request.");
+      try { data = await response.json(); } catch (_) { throw new Error("Secure checkout service is unavailable."); }
+      if (!response.ok) { const error = new Error(data.error || "Unable to complete the request."); error.status = response.status; throw error; }
       return data;
     }
 
@@ -1246,14 +1328,17 @@
         const result = await api("/api/auth/session");
         verifiedUser = result.user || null;
         onlineAvailable = result.onlineAvailable === true;
-        if (verifiedUser) state.user = verifiedUser;
+        state.user = verifiedUser;
       } catch (_) {
         verifiedUser = null;
         onlineAvailable = false;
+        state.user = null;
       }
+      sessionReady = true;
       updateHeaderAuth();
       if (state.route === "/cart") updatePaymentChoice();
-      if (state.route === "/orders") renderOnlineOrders();
+      if (state.route === "/orders") renderOrders();
+      if (state.route === "/profile") renderProfile();
     }
 
     function signInForCheckout() {
@@ -1267,6 +1352,7 @@
         if (!response || !response.credential) throw new Error("Google sign-in cancelled.");
         const result = await api("/api/auth/google", {method:"POST", body:{credential:response.credential}});
         verifiedUser = result.user;
+        sessionReady = true;
         onlineAvailable = result.onlineAvailable === true;
         state.user = verifiedUser;
         persist();
@@ -1275,7 +1361,6 @@
         navigateTo(target);
         if (target === "/cart") {
           autofillCheckout();
-          if (onlineAvailable) document.getElementById("slkPayOnline").checked = true;
           updatePaymentChoice();
         }
         showToast("Secure Google sign-in complete.");
@@ -1319,20 +1404,6 @@
       } finally { googleInitializing = false; }
     }
 
-    function submitMemberLogin(e) {
-      e.preventDefault();
-      if (verifiedUser) { showToast("You are already signed in with Google."); navigateTo("/profile"); return; }
-      state.user = {
-        name: document.getElementById("loginName").value.trim(),
-        email: document.getElementById("loginEmail").value.trim(),
-        picture: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
-      };
-      state.prefs.phone = document.getElementById("loginPhone").value.trim();
-      persist();
-      showToast(`Welcome, ${state.user.name}!`);
-      navigateTo("/profile");
-    }
-
     async function signOutUser() {
       try {
         await api("/api/auth/logout", {method:"POST",body:{}});
@@ -1340,6 +1411,10 @@
       if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect();
       verifiedUser = null;
       state.user = null;
+      state.orders = [];
+      state.latestOrder = null;
+      state.prefs = {};
+      for (const id of ["coName","coPhone","coAddress","coCity","coPincode","coState"]) document.getElementById(id).value = "";
       persist();
       showToast("Signed out");
       navigateTo("/login");
@@ -1356,7 +1431,14 @@
         document.getElementById("profileEmail").textContent = "Sign in to save your details";
         document.getElementById("signOutBtn").classList.add("hidden");
       }
-      document.getElementById("profOrdersCount").textContent = state.orders.length;
+      const count = document.getElementById("profOrdersCount");
+      count.textContent = verifiedUser ? "…" : "0";
+      if (verifiedUser) {
+        const account = verifiedUser.email;
+        Promise.all([api("/api/orders/cod"),api("/api/orders")]).then(([cod,online])=>{
+          if (verifiedUser?.email===account && state.route==="/profile") count.textContent=cod.orders.length+online.orders.length;
+        }).catch(()=>{if(verifiedUser?.email===account)count.textContent="—";});
+      }
       document.getElementById("profWishCount").textContent = state.wishlist.length;
       document.getElementById("profCartCount").textContent = state.cart.reduce((s, i) => s + i.qty, 0);
       document.getElementById("profPincode").textContent = state.prefs.pincode || "Not Set";
@@ -1373,8 +1455,7 @@
 
     function saveUserSettings(e) {
       e.preventDefault();
-      const name = document.getElementById("setFullName").value.trim();
-      if (state.user && name && !verifiedUser) state.user.name = name;
+      if (!verifiedUser) { showToast("Please sign in with Google."); navigateTo("/login"); return; }
       state.prefs = {
         phone: document.getElementById("setPhone").value.trim(),
         address: document.getElementById("setAddress").value.trim(),
@@ -1397,23 +1478,32 @@
       el.innerHTML = items.map(cardHTML).join("");
     }
 
-    function renderOrders() {
+    async function renderOrders() {
       renderOnlineOrders();
       const el = document.getElementById("ordersList");
-      if (!state.orders.length) {
-        el.innerHTML = `<div class="bg-white rounded-3xl border border-brand-border p-12 text-center text-sm text-brand-muted">No COD orders placed yet.</div>`;
+      if (!verifiedUser) {
+        el.innerHTML = '<p class="text-sm text-brand-muted">Sign in with Google to see your saved COD orders.</p>';
         return;
       }
-      el.innerHTML = state.orders.map(o => `
+      const account = verifiedUser.email;
+      el.innerHTML = '<p class="text-sm text-brand-muted">Loading orders…</p>';
+      try {
+        const result = await api("/api/orders/cod");
+        if (state.route !== "/orders" || verifiedUser?.email !== account) return;
+        state.orders = result.orders;
+        el.innerHTML = state.orders.length ? state.orders.map((o,index) => `
         <div class="bg-white rounded-2xl border border-brand-border p-5 space-y-2 text-xs sm:text-sm">
           <div class="flex flex-wrap justify-between gap-2 border-b border-brand-border pb-2">
             <span class="font-mono font-bold">${escapeHtml(o.orderId)}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">${escapeHtml(o.status)}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">Awaiting store confirmation</span>
           </div>
-          <p class="text-brand-muted">${escapeHtml(o.date)} • ${escapeHtml(o.customer.name)} (${escapeHtml(o.customer.city)} - ${escapeHtml(o.customer.pincode)})</p>
+          <p class="text-brand-muted">${escapeHtml(new Date(o.createdAt*1000).toLocaleString("en-IN"))} • ${escapeHtml(o.customer.city)}</p>
+          <p>${o.items.map(i=>escapeHtml(i.name)+" ("+escapeHtml(i.size)+") × "+escapeHtml(i.qty)).join(", ")}</p>
           <p class="font-bold">Total Payable: ₹${escapeHtml(Number(o.total).toLocaleString("en-IN"))}</p>
+          <button type="button" class="underline font-semibold" onclick="state.latestOrder=state.orders[${index}];shareOrderWhatsApp()">Share receipt with store</button>
         </div>
-      `).join("");
+        `).join("") : '<p class="text-sm text-brand-muted">No COD orders yet.</p>';
+      } catch (err) { if (verifiedUser?.email===account) el.textContent=err.message; }
     }
 
     function updatePaymentChoice() {
@@ -1423,15 +1513,16 @@
       const button = document.getElementById("submitCheckoutButton");
       if (!radio) return;
       radio.disabled = !onlineAvailable || !verifiedUser;
-      action.classList.toggle("hidden", !onlineAvailable || !!verifiedUser);
+      action.classList.toggle("hidden", !sessionReady || !!verifiedUser);
       if (radio.disabled && radio.checked) document.querySelector('input[name="slkPayMethod"][value="COD"]').checked = true;
       const online = radio.checked && !radio.disabled;
-      hint.textContent = !onlineAvailable ? "Online payment is currently unavailable." :
-        verifiedUser ? "Signed in with Google as " + verifiedUser.email + ". Card and UPI details are entered only on TOPay." :
-        "Sign in with Google to use online payment.";
+      hint.textContent = !sessionReady ? "Checking your account…" : !verifiedUser ? "Google sign-in is required for all orders, including Cash on Delivery." : !onlineAvailable ? "You are signed in. COD is available; online payment is currently unavailable." :
+        "Signed in with Google. Card and UPI details are entered only on TOPay.";
       document.getElementById("cartTotalLabel").textContent = online ? "Total Payable" : "Payable on Delivery";
-      button.textContent = checkoutBusy ? "Please wait…" : online ? "Continue to Secure Payment" : "Confirm Cash on Delivery Order";
-      button.disabled = checkoutBusy;
+      button.textContent = checkoutBusy || !sessionReady ? "Please wait…" : !verifiedUser ? "Sign in with Google to order" : online ? "Continue to Secure Payment" : "Confirm Cash on Delivery Order";
+      button.type = verifiedUser ? "submit" : "button";
+      button.onclick = verifiedUser ? null : signInForCheckout;
+      button.disabled = checkoutBusy || !sessionReady;
       button.classList.toggle("opacity-60",checkoutBusy);
     }
 
@@ -1451,8 +1542,10 @@
     async function submitCheckout(event) {
       event.preventDefault();
       if(checkoutBusy)return;
-      if(!document.getElementById("slkPayOnline").checked){ submitCodOrder(event); return; }
-      if(!verifiedUser || !onlineAvailable){ showToast("Please sign in with Google."); return; }
+      if(!sessionReady) return;
+      if(!verifiedUser){ signInForCheckout(); return; }
+      if(!document.getElementById("slkPayOnline").checked){ await submitCodOrder(event); return; }
+      if(!onlineAvailable){ setCheckoutMessage("Online payments are currently unavailable."); return; }
       normalizeCart();
       if(!state.cart.length)return;
       const items=state.cart.map(({id,size,qty})=>({id,size,qty}));
@@ -1481,7 +1574,7 @@
           return;
         }
         throw new Error("Order status is unknown. Check My Orders before retrying.");
-      }catch(err){setCheckoutMessage(err.message);}
+      }catch(err){handleCheckoutError(err);}
       finally{checkoutBusy=false;updatePaymentChoice();}
     }
 
@@ -1514,9 +1607,10 @@
         button.onclick=()=>{returnAfterGoogle="/orders";navigateTo("/login");};
         el.append(button);return;
       }
+      const account=verifiedUser.email;
       try{
         const result=await api("/api/orders");
-        if(!verifiedUser||state.route!=="/orders")return;
+        if(verifiedUser?.email!==account||state.route!=="/orders")return;
         el.innerHTML='<h2 class="text-lg font-semibold">Online orders</h2>'+(result.orders.length?result.orders.map(onlineOrderCard).join(""):'<p class="text-sm text-brand-muted">No online orders yet.</p>');
       }catch(err){ el.append(document.createTextNode(err.message)); }
     }

@@ -10,6 +10,7 @@ import {now,verifyGoogleToken} from '../src/auth.mjs';
 function db(){
   const sql=new DatabaseSync(':memory:');
   sql.exec(readFileSync(new URL('../migrations/0001_initial.sql',import.meta.url),'utf8'));
+  sql.exec(readFileSync(new URL('../migrations/0002_cod_orders.sql',import.meta.url),'utf8'));
   return {sql,prepare(query){return {bind(...args){return {async run(){return {meta:{changes:Number(sql.prepare(query).run(...args).changes)}};},async first(){return sql.prepare(query).get(...args)||null;},async all(){return {results:sql.prepare(query).all(...args)};}};}};}};
 }
 const ORIGIN='https://www.silkychain.com';
@@ -89,7 +90,25 @@ test('Google verification, authenticated checkout, exact totals, deduplication a
   assert.throws(()=>validateCart([{id:'not-real',size:'S',qty:1}]));
   const checkout={items,customer:{name:'Test Customer',phone:'9876543210',address:'Test Street',city:'Visakhapatnam',state:'Andhra Pradesh',pincode:'530001'},amountMinor:quote.total,acceptedTerms:true,key:crypto.randomUUID()};
   assert.equal((await req('/api/checkout/online',checkout)).status,401);
+  assert.equal((await req('/api/checkout/cod',checkout)).status,401);
+  assert.equal((await req('/api/orders/cod')).status,401);
   const a=await login('customer1'),b=await login('customer2');
+  assert.equal((await req('/api/checkout/cod',checkout,a,'https://other.example')).status,403);
+  assert.equal((await req('/api/checkout/cod',{...checkout,amountMinor:1},a)).status,409);
+  assert.equal((await req('/api/checkout/cod',{...checkout,acceptedTerms:false},a)).status,400);
+  const cod=await req('/api/checkout/cod',checkout,a);
+  assert.equal(cod.status,200,await cod.clone().text());
+  const codOrder=(await cod.json()).order;
+  assert.equal(codOrder.customer.email,'customer1@gmail.com');
+  assert.equal(codOrder.total,quote.total/100);
+  assert.equal(codOrder.status,'AWAITING_STORE_CONFIRMATION');
+  assert.equal((await (await req('/api/checkout/cod',checkout,a)).json()).order.orderId,codOrder.orderId);
+  assert.equal((await req('/api/checkout/cod',{...checkout,customer:{...checkout.customer,city:'New Delhi'}},a)).status,409);
+  assert.equal(DB.sql.prepare('SELECT COUNT(*) AS total FROM cod_orders').get().total,1);
+  assert.deepEqual(await (await req('/api/orders/cod',undefined,b)).json(),{orders:[]});
+  assert.equal((await (await req('/api/orders/cod',undefined,a)).json()).orders[0].orderId,codOrder.orderId);
+  assert.equal(calls,0);
+
   assert.equal((await req('/api/checkout/online',checkout,a)).status,503);
   assert.equal((await req('/api/topay/status-check',undefined,a)).status,404);
   env.TAPAY_DIAGNOSTIC_EMAIL='customer1@gmail.com';
@@ -147,6 +166,8 @@ test('Google verification, authenticated checkout, exact totals, deduplication a
   }
   assert.equal((await (await req('/api/orders',undefined,a)).json()).orders[0].status,'PAID');
   await req('/api/auth/logout',{},a);
+  assert.equal((await req('/api/checkout/cod',checkout,a)).status,401);
+  assert.equal((await req('/api/orders/cod',undefined,a)).status,401);
   assert.equal((await req('/api/orders',undefined,a)).status,401);
 });
 test('reject unexpected redirect destinations',()=>{

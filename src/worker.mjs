@@ -32,7 +32,7 @@ async function body(req){
 }
 async function requireUser(req,env){
   const user=await getSession(req,env);
-  if(!user)fail(401,'Please sign in with Google to pay online.');
+  if(!user)fail(401,'Please sign in with Google to place an order.');
   return user;
 }
 const publicUser = user => user ? {name:user.name,email:user.email,picture:user.picture} : null;
@@ -146,6 +146,32 @@ async function begin(req,env,fetcher){
   }
   return json(await linkOrPending(env,await findOrder(env,id)));
 }
+function publicCodOrder(row){
+  return {orderId:row.id,createdAt:row.created_at,status:'AWAITING_STORE_CONFIRMATION',
+    customer:JSON.parse(row.customer_json),items:JSON.parse(row.items_json),
+    subtotal:row.subtotal_minor/100,shipping:row.shipping_minor/100,total:row.amount_minor/100};
+}
+async function beginCod(req,env){
+  const user=await requireUser(req,env);
+  const b=await body(req);
+  if(typeof b.key!=='string'||!/^[a-f0-9-]{36}$/.test(b.key))fail(400,'Invalid checkout request.');
+  if(b.acceptedTerms!==true)fail(400,'Please accept the store policies.');
+  const details=customerDetails(b.customer,user);
+  const q=validateCart(b.items);
+  if(b.amountMinor!==q.total)fail(409,'The total has changed to '+money(q.total)+'. Please review your cart.');
+  const requestHash=await sha256(JSON.stringify({items:q.items.map(({id,size,qty})=>({id,size,qty})),details,amount:q.total}));
+  const lookup=()=>env.DB.prepare('SELECT * FROM cod_orders WHERE owner_sub=? AND idempotency_key=?').bind(user.sub,b.key).first();
+  let row=await lookup();
+  if(!row){
+    const id='SLK-COD-'+randomHex(12).toUpperCase();
+    await env.DB.prepare('INSERT INTO cod_orders(id,owner_sub,idempotency_key,request_hash,created_at,customer_json,items_json,subtotal_minor,shipping_minor,amount_minor) VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(owner_sub,idempotency_key) DO NOTHING')
+      .bind(id,user.sub,b.key,requestHash,now(),JSON.stringify(details),JSON.stringify(q.items),q.subtotal,q.shipping,q.total).run();
+    row=await lookup();
+    if(!row)fail(503,'Could not save your order. Check My Orders before retrying.');
+  }
+  if(row.request_hash!==requestHash)fail(409,'This checkout attempt already belongs to a different order. Check My Orders.');
+  return json({order:publicCodOrder(row)});
+}
 // Private authorization check, never creates an order or initiates payment.
 async function statusProbe(req,env,fetcher){
   const email=env.TOPAY_DIAGNOSTIC_EMAIL||env.TAPAY_DIAGNOSTIC_EMAIL;
@@ -207,6 +233,12 @@ export function makeWorker(fetcher=fetch){
         }catch{fail(401,'Google sign-in could not be verified. Reopen sign-in and try again.');}
       }
       if(path==='/api/auth/logout'&&method==='POST')return json({success:true},200,[await logout(req,env)]);
+      if(path==='/api/checkout/cod'&&method==='POST')return await beginCod(req,env);
+      if(path==='/api/orders/cod'&&method==='GET'){
+        const user=await requireUser(req,env);
+        const rows=await env.DB.prepare('SELECT * FROM cod_orders WHERE owner_sub=? ORDER BY created_at DESC LIMIT 100').bind(user.sub).all();
+        return json({orders:rows.results.map(publicCodOrder)});
+      }
       if(path==='/api/checkout/online'&&method==='POST')return await begin(req,env,fetcher);
       if(path==='/api/orders'&&method==='GET'){
         const user=await requireUser(req,env);
