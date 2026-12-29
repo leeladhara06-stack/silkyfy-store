@@ -15,7 +15,7 @@ PAYMENTS_ENABLED = "false"
 [[d1_databases]]
 binding = "DB"
 database_name = "silkychain-orders"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "f72d3c46-bb43-41e8-b645-92723c18953b"
 migrations_dir = "migrations"
 
 [triggers]
