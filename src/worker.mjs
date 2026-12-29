@@ -1,6 +1,6 @@
 import {catalog} from './catalog.mjs';
 import {createChallenge,googleLogin,getSession,logout,randomHex,sha256,now} from './auth.mjs';
-import {credentialsReady,makePaymentLink,verifiedTransaction,parseCallback,safePaymentUrl} from './tapay.mjs';
+import {credentialsReady,makePaymentLink,verifiedTransaction,parseCallback,safePaymentUrl,formHash,jsonHash} from './tapay.mjs';
 
 const PRODUCTS = new Map(catalog.products.map(p=>[p.id,p]));
 const STATES = new Set(['andhra pradesh','arunachal pradesh','assam','bihar','chhattisgarh','goa','gujarat','haryana','himachal pradesh','jharkhand','karnataka','kerala','madhya pradesh','maharashtra','manipur','meghalaya','mizoram','nagaland','odisha','punjab','rajasthan','sikkim','tamil nadu','telangana','tripura','uttar pradesh','uttarakhand','west bengal','delhi','jammu and kashmir','ladakh','puducherry','chandigarh','andaman and nicobar islands','lakshadweep','dadra and nagar haveli and daman and diu']);
@@ -146,6 +146,36 @@ async function begin(req,env,fetcher){
   }
   return json(await linkOrPending(env,await findOrder(env,id)));
 }
+// Temporary, owner-only, read-only payment-status connectivity check.
+async function statusProbe(req,env,fetcher){
+  if(typeof env.TAPAY_DIAGNOSTIC_EMAIL!=='string'||!env.TAPAY_DIAGNOSTIC_EMAIL.trim())fail(404,'Diagnostic disabled.');
+  const user=await requireUser(req,env);
+  if(user.email.toLowerCase()!==env.TAPAY_DIAGNOSTIC_EMAIL.trim().toLowerCase())fail(404,'Not found.');
+  if(!credentialsReady(env))fail(503,'Merchant credentials not configured.');
+  if(env.PAYMENTS_ENABLED!=='false')fail(409,'Disable checkout before probing.');
+  // Rate-limit the fixed read-only operation, without accepting any order ID from the browser.
+  const key=await sha256('tapay-status-probe:'+user.sub);
+  const t=now();
+  await env.DB.prepare('DELETE FROM auth_challenges WHERE nonce_hash=? AND expires_at<=?').bind(key,t).run();
+  const claim=await env.DB.prepare('INSERT OR IGNORE INTO auth_challenges(nonce_hash,expires_at) VALUES(?,?)').bind(key,t+60).run();
+  if(claim.meta.changes!==1)fail(429,'Please wait one minute before checking again.');
+  const fields={api_key:env.TAPAY_API_KEY,order_id:randomHex(15),per_page:'50'};
+  fields.hash=await formHash(fields,env.TAPAY_SALT_KEY);
+  try{
+    const r=await fetcher('https://api.tapay.in/v2/paymentstatus',{
+      method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fields),
+      redirect:'error',signal:AbortSignal.timeout(12000)
+    });
+    let data;
+    try{data=await r.json();}catch{return json({httpStatus:r.status,jsonReceived:false});}
+    const code=Number(data?.error?.code);
+    const responseHashVerified=typeof data?.hash==='string'&&/^[a-fA-F0-9]{128}$/.test(data.hash)
+      ? (await jsonHash(data,env.TAPAY_SALT_KEY))===data.hash.toUpperCase():null;
+    return json({httpStatus:r.status,jsonReceived:true,apiErrorCode:Number.isSafeInteger(code)?code:null,
+      dataReceived:Array.isArray(data?.data)&&data.data.length>0,responseHashVerified});
+  }catch{return json({connectionError:true},502);}
+}
+
 export function makeWorker(fetcher=fetch){
   return {async fetch(req,env,ctx){
     const url=new URL(req.url);
@@ -168,6 +198,7 @@ export function makeWorker(fetcher=fetch){
         return o.state==='PAID'?json({received:true}):json({received:true,verification:'pending'},202);
       }
       if(method==='POST')sameOrigin(req,env);
+      if(path==='/api/tapay/status-check'&&method==='GET')return await statusProbe(req,env,fetcher);
       if(path==='/api/auth/session'&&method==='GET'){
         return json({user:publicUser(await getSession(req,env)),onlineAvailable:enabled(env),googleClientId:env.GOOGLE_CLIENT_ID});
       }
