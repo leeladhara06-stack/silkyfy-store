@@ -4,7 +4,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import {makeWorker,validateCart} from '../src/worker.mjs';
 import {catalog} from '../src/catalog.mjs';
-import {formHash,jsonHash,safePaymentUrl} from '../src/tapay.mjs';
+import {safePaymentUrl,authorizationProbe,credentialsReady} from '../src/topay.mjs';
 import {now,verifyGoogleToken} from '../src/auth.mjs';
 
 function db(){
@@ -14,29 +14,51 @@ function db(){
 }
 const ORIGIN='https://www.silkychain.com';
 const b64=o=>Buffer.from(JSON.stringify(o)).toString('base64url');
-test('Google verification, authenticated checkout, exact totals, deduplication and signed payment status',async()=>{
+test('Google verification, authenticated checkout, exact totals, deduplication and authenticated TOPay payment status',async()=>{
   const DB=db();
-  const env={DB,PUBLIC_ORIGIN:ORIGIN,GOOGLE_CLIENT_ID:'mock-google-client',PAYMENTS_ENABLED:'false',TAPAY_API_KEY:'mock-merchant-key',TAPAY_SALT_KEY:'mock-merchant-salt'};
+  const env={DB,PUBLIC_ORIGIN:ORIGIN,GOOGLE_CLIENT_ID:'mock-google-client',PAYMENTS_ENABLED:'false',TOPAY_ENVIRONMENT:'uat',TOPAY_API_KEY:'mock-merchant-key',TOPAY_API_SECRET:'mock-merchant-secret',TOPAY_MERCHANT_ID:'mock-merchant-id',TOPAY_WEBHOOK_SECRET:'mock_webhook_secret_for_test_only_12345'};
   const kp=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
   const jwk={...await crypto.subtle.exportKey('jwk',kp.publicKey),kid:'test-key',alg:'RS256',use:'sig'};
-  let calls=0, statusMode='wrongAmount';
-  const link='https://api.tapay.in/v2/executepaymentrequesturl/12345678-abcd-abcd-abcd-123456789abc';
+  let calls=0, statusMode='wrongAmount', tokenCalls=0, tokenOk=true;
+  const orderId='ORD_dzVob5cS2EZiTd-i';
+  const link='https://prod-topay-bds.topay.live/checkout/'+orderId;
   const fetcher=async(u,o)=>{
     if(u==='https://www.googleapis.com/oauth2/v3/certs')return Response.json({keys:[jwk]});
-    const fields=Object.fromEntries(o.body);
-    assert.equal(fields.hash,await formHash(fields,env.TAPAY_SALT_KEY));
-    if(u.endsWith('/getpaymentrequesturl')){
-      calls++;assert.equal(fields.mode,'LIVE');assert.equal(fields.currency,'INR');
-      return Response.json({data:{order_id:fields.order_id,url:link}});
+    const expectedHost=env.TOPAY_ENVIRONMENT==='uat'?'https://uat-topay-bds.topay.live':'https://prod-topay-bds.topay.live';
+    assert(u.startsWith(expectedHost+'/api/v1/'));
+    assert.equal(o.redirect,'error');
+    if(u.endsWith('/checkout/token')){
+      tokenCalls++;assert.equal(o.method,'GET');
+      assert.equal(o.headers['x-api-key'],env.TOPAY_API_KEY);
+      assert.equal(o.headers['x-api-secret'],env.TOPAY_API_SECRET);
+      assert.equal(o.headers['x-merchant-id'],env.TOPAY_MERCHANT_ID);
+      return tokenOk?Response.json({success:true,data:{token:'mock.token.123',tokenType:'Bearer',expiresIn:3600}}):Response.json({success:false,code:'ERR_AUTH_TEST'},{status:401});
     }
-    assert(u.endsWith('/paymentstatus'));
-    const order=DB.sql.prepare('SELECT * FROM orders WHERE id=?').get(fields.order_id);
-    const amount=(order.amount_minor/100).toFixed(2);
-    const result={data:[{order_id:order.id,response_code:0,response_message:'SUCCESS',currency:'INR',amount:statusMode==='wrongAmount'?'0.01':amount,amount_orig:amount,transaction_id:'TX10001',authorization_status:'captured'}]};
-    result.hash=statusMode==='badHash'?'0'.repeat(128):await jsonHash(result,env.TAPAY_SALT_KEY);
-    return Response.json(result);
+    assert.equal(o.headers.Authorization,'Bearer mock.token.123');
+    assert.equal(o.headers['x-api-secret'],undefined);
+    if(u.endsWith('/checkout/initialize')){
+      const fields=JSON.parse(o.body);
+      calls++;assert.equal(o.method,'POST');assert.equal(fields.currency,'INR');assert.equal(fields.amount,quote.total);
+      assert.equal(fields.redirectUrl,ORIGIN+'/api/topay/return');
+      assert.equal(fields.maxAttempts,1);
+      return Response.json({success:true,data:{merchantOrderId:fields.merchantOrderId,orderId,checkoutUrl:link,amount:fields.amount,currency:'INR',orderStatus:'created',expiresAt:new Date(Date.now()+3600000).toISOString()}},{status:201});
+    }
+    assert(u.endsWith('/checkout/order/status/'+orderId));
+    assert.equal(o.method,'GET');
+    const order=DB.sql.prepare('SELECT * FROM orders WHERE payment_url=?').get(link);
+    const txn={transactionId:'TXN_abc123',status:'success',amount:order.amount_minor};
+    const data={orderId,merchantOrderId:order.id,amount:order.amount_minor,currency:'INR',orderStatus:'payment_success',currentTransaction:txn,transactions:[txn]};
+    if(statusMode==='wrongAmount')data.amount=1;
+    if(statusMode==='wrongOrder')data.merchantOrderId='unrelated';
+    if(statusMode==='wrongGatewayOrder')data.orderId='ORD_unrelated';
+    if(statusMode==='pending')data.orderStatus='payment_pending';
+    if(statusMode==='duplicateSuccess')data.transactions=[txn,{...txn,transactionId:'TXN_other'}];
+    if(statusMode==='badTxnAmount')txn.amount=1;
+    if(statusMode==='wrongCurrency')data.currency='USD';
+    return Response.json({success:true,data});
   };
-  const worker=makeWorker(fetcher),ctx={waitUntil(){}};
+  const pending=[];
+  const worker=makeWorker(fetcher),ctx={waitUntil(p){pending.push(p);}};
   const req=(path,body,cookie='',origin=ORIGIN)=>worker.fetch(new Request(ORIGIN+path,{method:body===undefined?'GET':'POST',headers:{origin,cookie,'content-type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})}),env,ctx);
   const sign=async(payload)=>{
     const h=b64({alg:'RS256',kid:'test-key'}),p=b64(payload);
@@ -69,7 +91,30 @@ test('Google verification, authenticated checkout, exact totals, deduplication a
   assert.equal((await req('/api/checkout/online',checkout)).status,401);
   const a=await login('customer1'),b=await login('customer2');
   assert.equal((await req('/api/checkout/online',checkout,a)).status,503);
+  assert.equal((await req('/api/topay/status-check',undefined,a)).status,404);
+  env.TAPAY_DIAGNOSTIC_EMAIL='customer1@gmail.com';
+  assert.equal((await req('/api/topay/status-check',undefined,b)).status,404);
+  const savedMerchant=env.TOPAY_MERCHANT_ID;delete env.TOPAY_MERCHANT_ID;
+  const missing=await req('/api/topay/status-check',undefined,a);
+  assert.equal(missing.status,503);assert.deepEqual((await missing.json()).missingSecrets,['TOPAY_MERCHANT_ID']);
+  env.TOPAY_MERCHANT_ID=savedMerchant;
+  const probe=await req('/api/topay/status-check',undefined,a);
+  assert.equal(probe.status,200);
+  assert.deepEqual(await probe.json(),{provider:'TOPay',environment:'uat',httpStatus:200,jsonReceived:true,authorized:true,apiErrorCode:null});
+  assert.equal(tokenCalls,1);
+  assert.equal((await req('/api/topay/status-check',undefined,a)).status,429);
+  tokenOk=false;
+  const failing=await authorizationProbe(env,fetcher);
+  assert.deepEqual(failing,{provider:'TOPay',environment:'uat',httpStatus:401,jsonReceived:true,authorized:false,apiErrorCode:'ERR_AUTH_TEST'});
+  tokenOk=true;
   env.PAYMENTS_ENABLED='true';
+  assert.equal((await req('/api/topay/status-check',undefined,a)).status,409);
+  assert.equal((await req('/api/checkout/online',checkout,a)).status,503);
+  env.TOPAY_ENVIRONMENT='production';
+  const savedKey=env.TOPAY_API_KEY;env.TOPAY_API_KEY='mk_test_EXAMPLE';
+  assert.equal(credentialsReady(env),false);
+  assert.equal((await req('/api/checkout/online',checkout,a)).status,503);
+  env.TOPAY_API_KEY=savedKey;
   assert.equal((await req('/api/checkout/online',checkout,a,'https://other.example')).status,403);
   assert.equal((await req('/api/checkout/online',{...checkout,amountMinor:1},a)).status,409);
   const first=await req('/api/checkout/online',checkout,a);
@@ -83,15 +128,20 @@ test('Google verification, authenticated checkout, exact totals, deduplication a
   assert.equal(duplicate.order.id,id);assert.equal(calls,1);
   assert.equal((await req('/api/orders/'+id+'/refresh',{},b)).status,404);
   assert.deepEqual(await (await req('/api/orders',undefined,b)).json(),{orders:[]});
-  const webhook=async(fields)=>worker.fetch(new Request(ORIGIN+'/api/tapay/webhook',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fields)}),env,ctx);
-  assert.equal((await webhook({order_id:id,hash:'0'.repeat(128)})).status,400);
-  for(const state of ['wrongAmount','badHash','valid']){
+  const webhook=async(fields,secret=env.TOPAY_WEBHOOK_SECRET)=>worker.fetch(new Request(ORIGIN+'/api/topay/webhook',{method:'POST',headers:{'content-type':'application/json','x-silkychain-webhook-secret':secret},body:JSON.stringify(fields)}),env,ctx);
+  const notification={event:'payment.success',data:{merchantOrderId:id,orderId,orderStatus:'payment_success'}};
+  assert.equal((await webhook(notification,'incorrect')).status,401);
+  assert.equal((await req('/api/topay/return?status=payment_success&orderId='+id,undefined,a)).status,303);
+  assert.equal(DB.sql.prepare('SELECT state FROM orders WHERE id=?').get(id).state,'LINK_READY');
+  assert.equal((await webhook({event:'test'})).status,200);
+  assert.equal((await webhook({...notification,data:{...notification.data,orderId:'ORD_other'}})).status,200);
+  assert.equal(pending.length,0);
+  for(const state of ['wrongAmount','wrongOrder','wrongGatewayOrder','pending','duplicateSuccess','badTxnAmount','wrongCurrency','valid']){
     statusMode=state;
     DB.sql.prepare('UPDATE orders SET next_check_at=0').run();
-    const fields={order_id:id,response_code:'0',response_message:'SUCCESS'};
-    fields.hash=await formHash(fields,env.TAPAY_SALT_KEY);
-    const r=await webhook(fields);
-    assert.equal(r.status,state==='valid'?200:202,await r.clone().text());
+    const r=await webhook(notification);
+    assert.equal(r.status,200,await r.clone().text());
+    await Promise.all(pending.splice(0));
     const status=DB.sql.prepare('SELECT state FROM orders WHERE id=?').get(id).state;
     assert.equal(status,state==='valid'?'PAID':'LINK_READY');
   }
@@ -100,5 +150,7 @@ test('Google verification, authenticated checkout, exact totals, deduplication a
   assert.equal((await req('/api/orders',undefined,a)).status,401);
 });
 test('reject unexpected redirect destinations',()=>{
-  for(const url of ['https://example.com','http://api.tapay.in/v2/executepaymentrequesturl/12345678-abcd-abcd-abcd-123456789abc','https://api.tapay.in.evil.example/v2/executepaymentrequesturl/12345678-abcd-abcd-abcd-123456789abc','https://api.tapay.in/x'])assert.throws(()=>safePaymentUrl(url));
+  const env={TOPAY_ENVIRONMENT:'production'};
+  for(const url of ['https://example.com','http://prod-topay-bds.topay.live/checkout/ORD_example','https://prod-topay-bds.topay.live.evil.example/checkout/ORD_example','https://uat-topay-bds.topay.live/checkout/ORD_example','https://prod-topay-bds.topay.live/x','https://prod-topay-bds.topay.live/checkout/ORD_example?next=bad'])assert.throws(()=>safePaymentUrl(env,url));
+  assert.equal(safePaymentUrl(env,'https://prod-topay-bds.topay.live/checkout/ORD_example'),'https://prod-topay-bds.topay.live/checkout/ORD_example');
 });

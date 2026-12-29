@@ -1,6 +1,6 @@
 import {catalog} from './catalog.mjs';
 import {createChallenge,googleLogin,getSession,logout,randomHex,sha256,now} from './auth.mjs';
-import {credentialsReady,makePaymentLink,verifiedTransaction,parseCallback,safePaymentUrl,formHash,jsonHash} from './tapay.mjs';
+import {credentialsReady,productionReady,validEnvironment,missingCredentials,makePaymentLink,verifiedTransaction,safePaymentUrl,authorizationProbe,webhookAuthorized,matchesWebhookOrder} from './topay.mjs';
 
 const PRODUCTS = new Map(catalog.products.map(p=>[p.id,p]));
 const STATES = new Set(['andhra pradesh','arunachal pradesh','assam','bihar','chhattisgarh','goa','gujarat','haryana','himachal pradesh','jharkhand','karnataka','kerala','madhya pradesh','maharashtra','manipur','meghalaya','mizoram','nagaland','odisha','punjab','rajasthan','sikkim','tamil nadu','telangana','tripura','uttar pradesh','uttarakhand','west bengal','delhi','jammu and kashmir','ladakh','puducherry','chandigarh','andaman and nicobar islands','lakshadweep','dadra and nagar haveli and daman and diu']);
@@ -11,7 +11,7 @@ const json = (body,status=200,cookies=[])=>{
 };
 class HttpError extends Error {constructor(status,message){super(message);this.status=status;}}
 const fail=(status,message)=>{throw new HttpError(status,message);};
-const enabled=env=>env.PAYMENTS_ENABLED==='true'&&credentialsReady(env);
+const enabled=env=>env.PAYMENTS_ENABLED==='true'&&productionReady(env);
 function origin(env){
   const url=new URL(env.PUBLIC_ORIGIN);
   if(url.protocol!=='https:'||url.origin!==env.PUBLIC_ORIGIN) throw Error('Invalid PUBLIC_ORIGIN');
@@ -79,12 +79,12 @@ function publicOrder(o){
 }
 async function linkOrPending(env,o){
   if(o.state==='PAID')return {order:publicOrder(o)};
-  if(enabled(env)&&o.state==='LINK_READY'&&o.payment_expires_at>now())return {order:publicOrder(o),paymentUrl:safePaymentUrl(o.payment_url)};
+  if(enabled(env)&&o.state==='LINK_READY'&&o.payment_expires_at>now())return {order:publicOrder(o),paymentUrl:safePaymentUrl(env,o.payment_url)};
   return {order:publicOrder(o),message:'Payment is not confirmed. Check My Orders or contact the store before trying again.'};
 }
 export async function reconcile(env,id,fetcher=fetch){
   let o=await findOrder(env,id);
-  if(!o||o.state==='PAID'||!credentialsReady(env))return o;
+  if(!o||o.state==='PAID'||!productionReady(env)||!o.payment_url)return o;
   const t=now();
   // Atomic claim gives callbacks, browser refreshes and cron a common throttle.
   const claim=await env.DB.prepare("UPDATE orders SET next_check_at=?,check_count=check_count+1 WHERE id=? AND state<>'PAID' AND next_check_at<=?")
@@ -100,7 +100,7 @@ export async function reconcile(env,id,fetcher=fetch){
       await env.DB.prepare("UPDATE orders SET next_check_at=?,updated_at=? WHERE id=? AND state<>'PAID'").bind(t+next,t,id).run();
     }
   }catch{
-    // Never mark paid on a timeout, bad hash, uncertain status or duplicate transaction id.
+    // Never mark paid on a timeout, invalid status, uncertain status or duplicate transaction id.
     await env.DB.prepare("UPDATE orders SET next_check_at=?,updated_at=? WHERE id=? AND state<>'PAID'").bind(t+600,t,id).run();
   }
   return findOrder(env,id);
@@ -139,54 +139,31 @@ async function begin(req,env,fetcher){
   try{
     const link=await makePaymentLink(env,order,fetcher);
     await env.DB.prepare("UPDATE orders SET state='LINK_READY',payment_url=?,payment_expires_at=?,updated_at=?,next_check_at=? WHERE id=? AND state='CREATING'")
-      .bind(link,t+14*60,now(),now()+30,id).run();
+      .bind(link.url,link.expiresAt,now(),now()+30,id).run();
   }catch{
-    // Creation may have reached TAPay. Do not automatically generate a second link.
+    // Creation may have reached TOPay. Do not automatically generate a second link.
     await env.DB.prepare("UPDATE orders SET state='REVIEW',updated_at=?,next_check_at=? WHERE id=? AND state='CREATING'").bind(now(),now()+60,id).run();
   }
   return json(await linkOrPending(env,await findOrder(env,id)));
 }
-// Temporary, owner-only, read-only payment-status connectivity check.
+// Private authorization check, never creates an order or initiates payment.
 async function statusProbe(req,env,fetcher){
-  if(typeof env.TAPAY_DIAGNOSTIC_EMAIL!=='string'||!env.TAPAY_DIAGNOSTIC_EMAIL.trim())fail(404,'Diagnostic disabled.');
+  const email=env.TOPAY_DIAGNOSTIC_EMAIL||env.TAPAY_DIAGNOSTIC_EMAIL;
+  if(typeof email!=='string'||!email.trim())fail(404,'Diagnostic disabled.');
   const user=await requireUser(req,env);
-  if(user.email.toLowerCase()!==env.TAPAY_DIAGNOSTIC_EMAIL.trim().toLowerCase())fail(404,'Not found.');
-  if(!credentialsReady(env))fail(503,'Merchant credentials not configured.');
+  if(user.email.toLowerCase()!==email.trim().toLowerCase())fail(404,'Not found.');
   if(env.PAYMENTS_ENABLED!=='false')fail(409,'Disable checkout before probing.');
-  // Rate-limit the fixed read-only operation, without accepting any order ID from the browser.
-  const key=await sha256('tapay-status-probe:'+user.sub);
+  if(!validEnvironment(env))return json({provider:'TOPay',error:'Select UAT or production in TOPAY_ENVIRONMENT.'},503);
+  const missing=missingCredentials(env);
+  if(missing.length)return json({provider:'TOPay',environment:env.TOPAY_ENVIRONMENT,missingSecrets:missing,authorized:false},503);
+  if(!credentialsReady(env))return json({provider:'TOPay',environment:env.TOPAY_ENVIRONMENT,error:'Test credentials cannot be used for production.',authorized:false},503);
+  const key=await sha256('topay-authorization-probe:'+user.sub);
   const t=now();
   await env.DB.prepare('DELETE FROM auth_challenges WHERE nonce_hash=? AND expires_at<=?').bind(key,t).run();
   const claim=await env.DB.prepare('INSERT OR IGNORE INTO auth_challenges(nonce_hash,expires_at) VALUES(?,?)').bind(key,t+60).run();
   if(claim.meta.changes!==1)fail(429,'Please wait one minute before checking again.');
-  const fields={api_key:env.TAPAY_API_KEY,order_id:randomHex(12)};
-  fields.hash=await formHash(fields,env.TAPAY_SALT_KEY);
-  try{
-    const r=await fetcher('https://api.tapay.in/v2/paymentstatus',{
-      method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fields),
-      redirect:'error',signal:AbortSignal.timeout(12000)
-    });
-    let data;
-    try{data=await r.json();}catch{return json({httpStatus:r.status,jsonReceived:false});}
-    const code=Number(data?.error?.code);
-    const responseHashVerified=typeof data?.hash==='string'&&/^[a-fA-F0-9]{128}$/.test(data.hash)
-      ? (await jsonHash(data,env.TAPAY_SALT_KEY))===data.hash.toUpperCase():null;
-    // Only return allowlisted diagnostic labels, never gateway text, credentials, or transaction details.
-    const message=typeof data?.error?.message==='string'?data.error.message.toLowerCase():'';
-    const hints=[];
-    if(/api[ _-]?key|merchant[ _-]?key/.test(message))hints.push('api_key');
-    if(/order[ _-]?id/.test(message))hints.push('order_id');
-    if(/transaction[ _-]?id/.test(message))hints.push('transaction_id');
-    if(/hash|signature|checksum|salt/.test(message))hints.push('signature');
-    if(/per[ _-]?page|page[ _-]?number|pagination/.test(message))hints.push('pagination');
-    if(/whitelist|ip address|unauthori[sz]ed|forbidden/.test(message))hints.push('access_or_ip');
-    if(/invalid param|missing param|required|mandatory/.test(message))hints.push('invalid_or_missing_parameter');
-    if(/live[ _-]?mode|test[ _-]?mode/.test(message))hints.push('payment_mode');
-    if(/merchant|account/.test(message))hints.push('merchant_account');
-    return json({probeVersion:'minimal-v2',httpStatus:r.status,jsonReceived:true,
-      apiErrorCode:Number.isSafeInteger(code)?code:null,gatewayHints:hints,
-      dataReceived:Array.isArray(data?.data)&&data.data.length>0,responseHashVerified});
-  }catch{return json({connectionError:true},502);}
+  try{return json(await authorizationProbe(env,fetcher));}
+  catch{return json({provider:'TOPay',environment:env.TOPAY_ENVIRONMENT,connectionError:true,authorized:false},502);}
 }
 
 export function makeWorker(fetcher=fetch){
@@ -196,22 +173,26 @@ export function makeWorker(fetcher=fetch){
     try{
       if(url.origin!==origin(env))fail(403,'Use the configured SilkyChain domain.');
       const path=url.pathname,method=req.method;
-      if(path==='/api/tapay/return'||path==='/api/tapay/webhook'){
+      if(path==='/api/topay/return'){
+        if(method!=='GET'&&method!=='POST')fail(405,'GET or POST required.');
+        // The browser return cannot mark payment as paid. Customer can refresh My Orders.
+        return new Response(null,{status:303,headers:{location:origin(env)+'/#/orders','cache-control':'no-store','referrer-policy':'no-referrer'}});
+      }
+      if(path==='/api/topay/webhook'){
         if(method!=='POST')fail(405,'POST required.');
-        if(Number(req.headers.get('content-length')||0)>40000)fail(413,'Callback too large.');
-        const fields=await parseCallback(req,env);
-        // Even an unrecognized browser return can safely redirect to authenticated order history.
-        if(path.endsWith('/return')){
-          if(fields)ctx.waitUntil(reconcile(env,fields.order_id,fetcher).catch(()=>{}));
-          return new Response(null,{status:303,headers:{location:origin(env)+'/#/orders','cache-control':'no-store','referrer-policy':'no-referrer'}});
+        if(!webhookAuthorized(req,env))fail(401,'Invalid webhook authorization.');
+        const b=await body(req);
+        const id=b.data?.merchantOrderId;
+        if(typeof id==='string'&&/^[a-f0-9]{30}$/.test(id)&&productionReady(env)){
+          const o=await findOrder(env,id);
+          if(o&&matchesWebhookOrder(env,o,b.data))ctx.waitUntil(reconcile(env,id,fetcher).catch(()=>{}));
         }
-        if(!fields)fail(400,'Invalid callback.');
-        const o=await reconcile(env,fields.order_id,fetcher);
-        if(!o)fail(404,'Unknown order.');
-        return o.state==='PAID'?json({received:true}):json({received:true,verification:'pending'},202);
+        // Accept authenticated test/unknown events; only the verified status query changes order state.
+        return json({received:true});
       }
       if(method==='POST')sameOrigin(req,env);
-      if(path==='/api/tapay/status-check'&&method==='GET')return await statusProbe(req,env,fetcher);
+      if(path==='/api/topay/status-check'&&method==='GET')return await statusProbe(req,env,fetcher);
+      if(path==='/api/tapay/status-check'&&method==='GET')return json({error:'Provider changed to TOPay. Use /api/topay/status-check.'},410);
       if(path==='/api/auth/session'&&method==='GET'){
         return json({user:publicUser(await getSession(req,env)),onlineAvailable:enabled(env),googleClientId:env.GOOGLE_CLIENT_ID});
       }
@@ -251,9 +232,9 @@ export function makeWorker(fetcher=fetch){
       const t=now();
       await env.DB.prepare('DELETE FROM auth_challenges WHERE expires_at<=?').bind(t).run();
       await env.DB.prepare('DELETE FROM sessions WHERE expires_at<=?').bind(t).run();
-      if(!credentialsReady(env))return;
+      if(!productionReady(env))return;
       // Persisted retries also reconcile customers who closed the payment browser.
-      const rows=await env.DB.prepare("SELECT id FROM orders WHERE state<>'PAID' AND next_check_at<=? AND created_at>? ORDER BY next_check_at LIMIT 8").bind(t,t-7*86400).all();
+      const rows=await env.DB.prepare("SELECT id FROM orders WHERE state<>'PAID' AND payment_url IS NOT NULL AND next_check_at<=? AND created_at>? ORDER BY next_check_at LIMIT 8").bind(t,t-7*86400).all();
       for(const row of rows.results)await reconcile(env,row.id,fetcher).catch(()=>{});
     })());
   }};
