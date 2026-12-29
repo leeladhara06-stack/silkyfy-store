@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+const html = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+const start = html.indexOf('    const COMPANY = {');
+const end = html.indexOf('    const ALL_PRODUCTS = buildCatalog100();', start);
+if (start < 0 || end < 0) throw Error('Catalog markers missing');
+const result = vm.runInNewContext(html.slice(start, end) + '\nJSON.stringify({products:buildCatalog100().map(({id,sku,name,price,sizes,image})=>({id,sku,name,price,sizes,image})), shipping:{threshold:COMPANY.freeShipThreshold,fee:COMPANY.shipFee}})', {}, { timeout: 1000 });
+const data = JSON.parse(result);
+if (data.products.length !== 100 || new Set(data.products.map(p => p.id)).size !== 100) throw Error('Unexpected catalog');
+fs.writeFileSync(new URL('../src/catalog.mjs', import.meta.url), 'export const catalog = ' + JSON.stringify(data, null, 2) + ';\n');
+console.log('Generated authoritative catalog:', data.products.length, 'products');

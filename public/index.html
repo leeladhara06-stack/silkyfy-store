@@ -151,7 +151,7 @@
         <a href="#/shop" onclick="setCategory('ALL'); navigateTo('/shop'); closeMobileMenu(); return false;" class="px-3 py-2 rounded-lg hover:bg-brand-sand">Shop All (100)</a>
         <a href="#/shop" onclick="setCategory('MEN'); navigateTo('/shop'); closeMobileMenu(); return false;" class="px-3 py-2 rounded-lg hover:bg-brand-sand">Men's Wear</a>
         <a href="#/shop" onclick="setCategory('WOMEN'); navigateTo('/shop'); closeMobileMenu(); return false;" class="px-3 py-2 rounded-lg hover:bg-brand-sand">Women's Wear</a>
-        <a href="#/orders" onclick="navigateTo('/orders'); closeMobileMenu(); return false;" class="px-3 py-2 rounded-lg hover:bg-brand-sand">My COD Orders</a>
+        <a href="#/orders" onclick="navigateTo('/orders'); closeMobileMenu(); return false;" class="px-3 py-2 rounded-lg hover:bg-brand-sand">My Orders</a>
         <a href="#/support" onclick="navigateTo('/support'); closeMobileMenu(); return false;" class="px-3 py-2 rounded-lg hover:bg-brand-sand">Customer Care &amp; Support</a>
         <a href="#/profile" onclick="navigateTo(state.user ? '/profile' : '/login'); closeMobileMenu(); return false;" class="px-3 py-2 rounded-lg hover:bg-brand-sand">My Account / Sign In</a>
         <button type="button" onclick="openLegalModal('privacy'); closeMobileMenu();" class="px-3 py-2 rounded-lg hover:bg-brand-sand text-left">Legal &amp; Policies</button>
@@ -272,7 +272,7 @@
         <div class="text-center space-y-2">
           <span class="font-editorial text-4xl font-bold tracking-[0.14em]">SILKYFY</span>
           <h1 class="font-editorial text-2xl font-bold text-brand-obsidian">Member Sign In</h1>
-          <p class="text-xs text-brand-muted">Save your wishlist, delivery address, and track COD orders.</p>
+          <p class="text-xs text-brand-muted">Save your wishlist, delivery address, and track orders.</p>
         </div>
 
         <div class="flex flex-col items-center gap-2">
@@ -281,7 +281,7 @@
         </div>
 
         <div class="relative text-center text-[11px] text-brand-muted">
-          <span class="bg-white px-3 relative z-10">or sign in with details</span>
+          <span class="bg-white px-3 relative z-10">or save delivery details for COD</span>
           <div class="border-t border-brand-border absolute inset-x-0 top-1/2"></div>
         </div>
 
@@ -289,7 +289,7 @@
           <input type="text" id="loginName" required placeholder="Full Name" class="w-full border border-brand-border rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-gold" />
           <input type="email" id="loginEmail" required placeholder="Email Address" class="w-full border border-brand-border rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-gold" />
           <input type="tel" id="loginPhone" required pattern="[0-9]{10}" placeholder="10-Digit Mobile Number" class="w-full border border-brand-border rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-gold" />
-          <button type="submit" class="w-full bg-brand-obsidian hover:bg-slate-800 text-white font-semibold py-3 rounded-full text-sm">Sign In / Create Account</button>
+          <button type="submit" class="w-full bg-brand-obsidian hover:bg-slate-800 text-white font-semibold py-3 rounded-full text-sm">Save Local Profile</button>
         </form>
       </div>
     </section>
@@ -336,7 +336,7 @@
     <section id="view-settings" class="app-view is-hidden py-12 px-4">
       <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-brand-border p-6 sm:p-8 space-y-5">
         <div class="flex items-center justify-between border-b border-brand-border pb-3">
-          <h1 class="font-editorial text-3xl font-bold">Account &amp; COD Settings</h1>
+          <h1 class="font-editorial text-3xl font-bold">Account &amp; Delivery Settings</h1>
           <a href="#/profile" onclick="navigateTo('/profile'); return false;" class="text-xs font-semibold underline">← Back to Profile</a>
         </div>
         <form onsubmit="saveUserSettings(event)" class="space-y-4 text-sm">
@@ -359,7 +359,7 @@
     <section id="view-cart" class="app-view is-hidden py-12 px-4">
       <div class="max-w-7xl mx-auto space-y-8">
         <div class="flex items-center justify-between border-b border-brand-border pb-4">
-          <h1 class="font-editorial text-3xl sm:text-4xl font-bold">Shopping Cart &amp; COD Checkout</h1>
+          <h1 class="font-editorial text-3xl sm:text-4xl font-bold">Shopping Cart &amp; Checkout</h1>
           <a href="#/shop" onclick="navigateTo('/shop'); return false;" class="text-xs sm:text-sm font-semibold underline">← Continue Shopping</a>
         </div>
 
@@ -375,9 +375,9 @@
           </div>
 
           <div id="cartCheckoutCol" class="lg:col-span-5">
-            <form onsubmit="submitCodOrder(event)" class="bg-white rounded-3xl border border-brand-border p-6 space-y-4 sticky top-24">
+            <form onsubmit="submitCheckout(event)" class="bg-white rounded-3xl border border-brand-border p-6 space-y-4 sticky top-24">
               <div class="flex items-center justify-between">
-                <h2 class="font-editorial text-2xl font-bold">Delivery Details (COD)</h2>
+                <h2 class="font-editorial text-2xl font-bold">Delivery Details</h2>
                 <button type="button" onclick="autofillCheckout()" class="text-[11px] font-semibold text-brand-goldDark underline">Autofill</button>
               </div>
               <div class="space-y-3 text-sm">
@@ -394,23 +394,37 @@
               <div class="border-t border-brand-border pt-4 space-y-2 text-sm">
                 <div class="flex justify-between"><span class="text-brand-muted">Subtotal</span><span id="cartSubtotal" class="font-semibold">₹0</span></div>
                 <div class="flex justify-between"><span class="text-brand-muted">Shipping</span><span id="cartShipping" class="font-semibold text-emerald-700">FREE</span></div>
-                <div class="flex justify-between text-base font-bold border-t border-brand-border pt-2"><span>Payable on Delivery</span><span id="cartTotal">₹0</span></div>
+                <div class="flex justify-between text-base font-bold border-t border-brand-border pt-2"><span id="cartTotalLabel">Payable on Delivery</span><span id="cartTotal">₹0</span></div>
               </div>
 
+              <fieldset class="border-t border-brand-border pt-4 space-y-2">
+                <legend class="font-semibold text-sm mb-2">Payment Method</legend>
+                <label class="flex items-center gap-3 border border-brand-border rounded-xl p-3 text-sm font-semibold">
+                  <input type="radio" name="slkPayMethod" value="COD" checked onchange="updatePaymentChoice()" />
+                  Cash on Delivery
+                </label>
+                <label class="flex items-center gap-3 border border-brand-border rounded-xl p-3 text-sm font-semibold">
+                  <input id="slkPayOnline" type="radio" name="slkPayMethod" value="ONLINE" disabled onchange="updatePaymentChoice()" />
+                  <span>Pay securely online <span class="block text-[11px] font-normal text-brand-muted">TAPay hosted payment page</span></span>
+                </label>
+                <p id="paymentHint" role="status" class="text-xs text-brand-muted">Checking availability…</p>
+                <button id="onlineSignIn" type="button" class="hidden underline text-xs font-semibold text-brand-obsidian" onclick="signInForCheckout()">Continue with Google</button>
+              </fieldset>
               <label class="flex items-start gap-2 text-xs text-brand-muted">
-                <input type="checkbox" required class="mt-0.5" />
+                <input id="checkoutTerms" type="checkbox" required class="mt-0.5" />
                 <span>I agree to the <button type="button" onclick="openLegalModal('terms')" class="underline text-brand-obsidian">Terms</button>, <button type="button" onclick="openLegalModal('privacy')" class="underline text-brand-obsidian">Privacy Policy</button>, and <button type="button" onclick="openLegalModal('rtc')" class="underline text-brand-obsidian">Return Policy</button>.</span>
               </label>
 
-              <button type="submit" class="w-full bg-brand-obsidian hover:bg-slate-800 text-white font-bold py-3.5 rounded-full text-sm shadow-md">Confirm Cash on Delivery Order</button>
+              <button id="submitCheckoutButton" type="submit" class="w-full bg-brand-obsidian hover:bg-slate-800 text-white font-bold py-3.5 rounded-full text-sm shadow-md">Confirm Cash on Delivery Order</button>
+              <p id="checkoutMessage" role="status" class="text-xs font-semibold text-brand-muted hidden"></p>
             </form>
           </div>
         </div>
 
         <div id="orderSuccessBox" class="hidden max-w-2xl mx-auto bg-white rounded-3xl border border-brand-border p-8 text-center space-y-5">
           <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto"><i data-lucide="check-circle-2" class="w-8 h-8"></i></div>
-          <h2 class="font-editorial text-4xl font-bold">Order Confirmed!</h2>
-          <p class="text-sm text-brand-muted">Thank you for shopping with SILKYFY PRIVATE LIMITED.</p>
+          <h2 class="font-editorial text-4xl font-bold">COD Order Prepared</h2>
+          <p class="text-sm text-brand-muted">Share your receipt with the store on WhatsApp for COD order confirmation.</p>
           <div id="orderReceiptBox" class="text-left bg-brand-ivory border border-brand-border rounded-2xl p-5 text-xs sm:text-sm space-y-2"></div>
           <div class="flex flex-wrap justify-center gap-3">
             <button type="button" onclick="shareOrderWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-full text-xs font-semibold">Share on WhatsApp</button>
@@ -436,9 +450,11 @@
     <section id="view-orders" class="app-view is-hidden py-12 px-4">
       <div class="max-w-5xl mx-auto space-y-6">
         <div class="flex items-center justify-between border-b border-brand-border pb-4">
-          <h1 class="font-editorial text-3xl sm:text-4xl font-bold">My COD Orders</h1>
+          <h1 class="font-editorial text-3xl sm:text-4xl font-bold">My Orders</h1>
           <a href="#/shop" onclick="navigateTo('/shop'); return false;" class="text-xs sm:text-sm font-semibold underline">← Back to Shop</a>
         </div>
+        <div id="onlineOrdersList" class="space-y-4"></div>
+        <div class="border-t border-brand-border pt-4"><h2 class="text-lg font-semibold">COD receipts on this device</h2></div>
         <div id="ordersList" class="space-y-4"></div>
       </div>
     </section>
@@ -524,7 +540,7 @@
             <li><a href="#/shop" onclick="setCategory('ALL'); navigateTo('/shop'); return false;" class="hover:text-white">All Products (100)</a></li>
             <li><a href="#/shop" onclick="setCategory('MEN'); navigateTo('/shop'); return false;" class="hover:text-white">Men’s Wear (50)</a></li>
             <li><a href="#/shop" onclick="setCategory('WOMEN'); navigateTo('/shop'); return false;" class="hover:text-white">Women’s Wear (50)</a></li>
-            <li><a href="#/cart" onclick="navigateTo('/cart'); return false;" class="hover:text-white">Shopping Cart &amp; COD</a></li>
+            <li><a href="#/cart" onclick="navigateTo('/cart'); return false;" class="hover:text-white">Shopping Cart &amp; Checkout</a></li>
           </ul>
         </div>
 
@@ -534,7 +550,7 @@
             <li><a href="#/support" onclick="navigateTo('/support'); return false;" class="hover:text-white">Customer Care</a></li>
             <li><a href="#/login" onclick="navigateTo('/login'); return false;" class="hover:text-white">Member Sign In</a></li>
             <li><a href="#/profile" onclick="navigateTo('/profile'); return false;" class="hover:text-white">My Profile</a></li>
-            <li><a href="#/orders" onclick="navigateTo('/orders'); return false;" class="hover:text-white">My COD Orders</a></li>
+            <li><a href="#/orders" onclick="navigateTo('/orders'); return false;" class="hover:text-white">My Orders</a></li>
             <li><a href="#/wishlist" onclick="navigateTo('/wishlist'); return false;" class="hover:text-white">Saved Wishlist</a></li>
           </ul>
         </div>
@@ -723,6 +739,17 @@
 
     const ALL_PRODUCTS = buildCatalog100();
 
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+    function safeImage(value) {
+      try {
+        const url = new URL(value);
+        if (url.protocol === "https:" && !url.username && !url.password) return escapeHtml(url.href);
+      } catch (_) {}
+      return "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80";
+    }
+
     let state = {
       route: "/shop",
       category: "ALL",
@@ -740,8 +767,21 @@
       latestOrder: null
     };
 
+    function normalizeCart() {
+      const merged = new Map();
+      for (const item of Array.isArray(state.cart) ? state.cart : []) {
+        if (!item) continue;
+        const product = ALL_PRODUCTS.find(p => p.id === item.id);
+        if (!product || !product.sizes.includes(item.size) || !Number.isInteger(item.qty) || item.qty < 1) continue;
+        const key = item.id + ":" + item.size;
+        const qty = Math.min(10, (merged.get(key)?.qty || 0) + item.qty);
+        merged.set(key, {id: product.id, sku: product.sku, name: product.name, price: product.price, image: product.image, size:item.size, qty});
+      }
+      state.cart = [...merged.values()];
+    }
+
     function persist() {
-      localStorage.setItem("slk_user", JSON.stringify(state.user));
+      localStorage.setItem("slk_user", JSON.stringify(verifiedUser ? null : state.user));
       localStorage.setItem("slk_prefs", JSON.stringify(state.prefs));
       localStorage.setItem("slk_cart", JSON.stringify(state.cart));
       localStorage.setItem("slk_wish", JSON.stringify(state.wishlist));
@@ -761,8 +801,8 @@
       const heroBtn = document.getElementById("heroSignInBtn");
       if (state.user) {
         if (heroBtn) heroBtn.classList.add("hidden");
-        const first = state.user.name.split(" ")[0];
-        slot.innerHTML = `<a href="#/profile" onclick="navigateTo('/profile'); return false;" class="flex items-center gap-2 bg-white border border-brand-border hover:bg-brand-sand pl-1.5 pr-3 py-1 rounded-full text-xs font-semibold"><img src="${state.user.picture}" alt="User" class="w-6 h-6 rounded-full object-cover" /><span class="hidden sm:inline">${first}</span></a>`;
+        const first = escapeHtml(String(state.user.name || "Account").split(" ")[0]);
+        slot.innerHTML = `<a href="#/profile" onclick="navigateTo('/profile'); return false;" class="flex items-center gap-2 bg-white border border-brand-border hover:bg-brand-sand pl-1.5 pr-3 py-1 rounded-full text-xs font-semibold"><img src="${safeImage(state.user.picture)}" alt="User" class="w-6 h-6 rounded-full object-cover" /><span class="hidden sm:inline">${first}</span></a>`;
       } else {
         if (heroBtn) heroBtn.classList.remove("hidden");
         slot.innerHTML = `<a href="#/login" onclick="navigateTo('/login'); return false;" class="px-3.5 py-2 rounded-full bg-white border border-brand-border hover:bg-brand-sand text-xs font-semibold">Sign In</a>`;
@@ -1016,7 +1056,7 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button type="button" onclick="addToCart('${p.id}', state.modalSize); closeProductModal();" class="bg-brand-ivory hover:bg-brand-sand border border-brand-obsidian text-brand-obsidian py-3 rounded-full text-xs font-semibold">Add to Cart</button>
-            <button type="button" onclick="addToCart('${p.id}', state.modalSize); closeProductModal(); navigateTo('/cart');" class="bg-brand-obsidian hover:bg-slate-800 text-white py-3 rounded-full text-xs font-semibold">Buy Now (COD)</button>
+            <button type="button" onclick="addToCart('${p.id}', state.modalSize); closeProductModal(); navigateTo('/cart');" class="bg-brand-obsidian hover:bg-slate-800 text-white py-3 rounded-full text-xs font-semibold">Buy Now</button>
           </div>
         </div>
       `;
@@ -1065,6 +1105,8 @@
     }
 
     function renderCart() {
+      normalizeCart();
+      updatePaymentChoice();
       document.getElementById("orderSuccessBox").classList.add("hidden");
       document.getElementById("cartPageContent").classList.remove("hidden");
 
@@ -1075,7 +1117,7 @@
 
       document.getElementById("freeShippingBar").style.width = `${Math.min(100, Math.round((subtotal / COMPANY.freeShipThreshold) * 100))}%`;
       document.getElementById("freeShippingText").innerHTML = subtotal >= COMPANY.freeShipThreshold
-        ? `🎉 You unlocked <strong>FREE Express COD Shipping</strong>!`
+        ? `🎉 You unlocked <strong>FREE Express Shipping</strong>!`
         : `Add <strong>₹${Math.max(0, COMPANY.freeShipThreshold - subtotal)}</strong> more for FREE shipping (₹${COMPANY.shipFee} below ₹${COMPANY.freeShipThreshold}).`;
 
       const listEl = document.getElementById("cartItemsList");
@@ -1141,7 +1183,7 @@
         },
         items: [...state.cart],
         total: subtotal + ship,
-        status: "Confirmed — Cash on Delivery"
+        status: "COD receipt — send to store"
       };
       state.latestOrder = order;
       state.orders.unshift(order);
@@ -1149,14 +1191,14 @@
       persist();
 
       document.getElementById("orderReceiptBox").innerHTML = `
-        <p><strong>Order ID:</strong> <span class="font-mono">${order.orderId}</span></p>
-        <p><strong>Customer:</strong> ${order.customer.name} (+91 ${order.customer.phone})</p>
-        <p><strong>Address:</strong> ${order.customer.address}, ${order.customer.city}, ${order.customer.state} - ${order.customer.pincode}</p>
-        <p><strong>Total Payable (COD):</strong> ₹${order.total.toLocaleString("en-IN")}</p>
+        <p><strong>Order ID:</strong> <span class="font-mono">${escapeHtml(order.orderId)}</span></p>
+        <p><strong>Customer:</strong> ${escapeHtml(order.customer.name)} (+91 ${escapeHtml(order.customer.phone)})</p>
+        <p><strong>Address:</strong> ${escapeHtml(order.customer.address)}, ${escapeHtml(order.customer.city)}, ${escapeHtml(order.customer.state)} - ${escapeHtml(order.customer.pincode)}</p>
+        <p><strong>Total Payable (COD):</strong> ₹${escapeHtml(Number(order.total).toLocaleString("en-IN"))}</p>
       `;
       document.getElementById("cartPageContent").classList.add("hidden");
       document.getElementById("orderSuccessBox").classList.remove("hidden");
-      showToast(`Order ${order.orderId} Confirmed!`);
+      showToast("COD receipt prepared. Share it with the store.");
     }
 
     function formatOrderText(o) {
@@ -1180,77 +1222,106 @@
       showToast("Order receipt copied!");
     }
 
-    const GOOGLE_CLIENT_ID = "1025071981002-40tburh4f3srcr2j1f4l2ahkng2df0lh.apps.googleusercontent.com";
-
-    function decodeJwtResponse(token) {
-      const base64Url = token.split(".")[1];
-      const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
-      const jsonPayload = decodeURIComponent(
-        atob(base64)
-          .split("")
-          .map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
-          .join("")
-      );
-      return JSON.parse(jsonPayload);
+    let verifiedUser = null;
+    let onlineAvailable = false;
+    let returnAfterGoogle = "/profile";
+    let googleInitializing = false;
+    let checkoutBusy = false;
+    async function api(path, options = {}) {
+      const response = await fetch(path, {
+        method: options.method || "GET",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: options.body ? {"Content-Type": "application/json"} : {},
+        ...(options.body ? {body: JSON.stringify(options.body)} : {})
+      });
+      let data;
+      try { data = await response.json(); } catch (_) { throw new Error("Secure payment service is unavailable."); }
+      if (!response.ok) throw new Error(data.error || "Unable to complete the request.");
+      return data;
     }
 
-    function handleGoogleCredentialResponse(response) {
+    async function loadServerSession() {
       try {
-        const payload = decodeJwtResponse(response.credential);
-        state.user = {
-          name: payload.name || payload.email,
-          email: payload.email,
-          picture: payload.picture || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
-        };
+        const result = await api("/api/auth/session");
+        verifiedUser = result.user || null;
+        onlineAvailable = result.onlineAvailable === true;
+        if (verifiedUser) state.user = verifiedUser;
+      } catch (_) {
+        verifiedUser = null;
+        onlineAvailable = false;
+      }
+      updateHeaderAuth();
+      if (state.route === "/cart") updatePaymentChoice();
+      if (state.route === "/orders") renderOnlineOrders();
+    }
+
+    function signInForCheckout() {
+      returnAfterGoogle = "/cart";
+      navigateTo("/login");
+    }
+
+    async function handleGoogleCredentialResponse(response) {
+      const statusEl = document.getElementById("g_id_status");
+      try {
+        if (!response || !response.credential) throw new Error("Google sign-in cancelled.");
+        const result = await api("/api/auth/google", {method:"POST", body:{credential:response.credential}});
+        verifiedUser = result.user;
+        onlineAvailable = result.onlineAvailable === true;
+        state.user = verifiedUser;
         persist();
-        showToast(`Welcome, ${state.user.name}!`);
-        navigateTo("/profile");
+        const target = returnAfterGoogle;
+        returnAfterGoogle = "/profile";
+        navigateTo(target);
+        if (target === "/cart") {
+          autofillCheckout();
+          if (onlineAvailable) document.getElementById("slkPayOnline").checked = true;
+          updatePaymentChoice();
+        }
+        showToast("Secure Google sign-in complete.");
       } catch (err) {
-        console.error("Google Sign-In error:", err);
-        showToast("Google Sign-In failed. Please try again.");
+        statusEl.textContent = err.message;
+        statusEl.classList.remove("hidden");
+        googleInitializing = false;
+        setTimeout(initGoogleSignIn, 500);
       }
     }
 
-    let googleInitialized = false;
-    function initGoogleSignIn() {
+    async function initGoogleSignIn() {
       const container = document.getElementById("g_id_signin");
       const statusEl = document.getElementById("g_id_status");
-      if (!container) return;
-
-      if (window.location.protocol === "file:") {
-        if (statusEl) {
-          statusEl.textContent = "Google Sign-In requires HTTPS (your live GitHub Pages URL).";
-          statusEl.classList.remove("hidden");
-        }
+      if (!container || state.route !== "/login" || googleInitializing) return;
+      if (!window.google?.accounts?.id) {
+        statusEl.textContent = "Loading Google Sign-In…";
+        statusEl.classList.remove("hidden");
+        setTimeout(initGoogleSignIn, 500);
         return;
       }
-
-      if (!window.google || !google.accounts || !google.accounts.id) {
-        setTimeout(initGoogleSignIn, 300);
-        return;
-      }
-
-      if (!googleInitialized) {
+      googleInitializing = true;
+      try {
+        const challenge = await api("/api/auth/challenge", {method:"POST",body:{}});
+        if (state.route !== "/login") return;
         google.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
+          client_id: challenge.clientId,
+          nonce: challenge.nonce,
           callback: handleGoogleCredentialResponse,
           auto_select: false
         });
-        googleInitialized = true;
-      }
-
-      container.innerHTML = "";
-      google.accounts.id.renderButton(container, {
-        theme: "outline",
-        size: "large",
-        shape: "pill",
-        text: "continue_with",
-        width: 320
-      });
+        container.innerHTML = "";
+        google.accounts.id.renderButton(container, {
+          theme:"outline", size:"large", type:"standard", shape:"pill",
+          text:"continue_with",width:Math.min(320,container.clientWidth||320)
+        });
+        statusEl.classList.add("hidden");
+      } catch (err) {
+        statusEl.textContent = "Secure Google Sign-In requires the deployed SilkyChain backend.";
+        statusEl.classList.remove("hidden");
+      } finally { googleInitializing = false; }
     }
 
     function submitMemberLogin(e) {
       e.preventDefault();
+      if (verifiedUser) { showToast("You are already signed in with Google."); navigateTo("/profile"); return; }
       state.user = {
         name: document.getElementById("loginName").value.trim(),
         email: document.getElementById("loginEmail").value.trim(),
@@ -1262,10 +1333,12 @@
       navigateTo("/profile");
     }
 
-    function signOutUser() {
-      if (window.google && google.accounts && google.accounts.id) {
-        google.accounts.id.disableAutoSelect();
-      }
+    async function signOutUser() {
+      try {
+        await api("/api/auth/logout", {method:"POST",body:{}});
+      } catch (_) { showToast("Could not sign out securely. Please retry."); return; }
+      if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect();
+      verifiedUser = null;
       state.user = null;
       persist();
       showToast("Signed out");
@@ -1274,7 +1347,7 @@
 
     function renderProfile() {
       if (state.user) {
-        document.getElementById("profileAvatar").src = state.user.picture;
+        document.getElementById("profileAvatar").src = safeImage(state.user.picture).replace(/&amp;/g, "&");
         document.getElementById("profileName").textContent = state.user.name;
         document.getElementById("profileEmail").textContent = state.user.email;
         document.getElementById("signOutBtn").classList.remove("hidden");
@@ -1301,7 +1374,7 @@
     function saveUserSettings(e) {
       e.preventDefault();
       const name = document.getElementById("setFullName").value.trim();
-      if (state.user && name) state.user.name = name;
+      if (state.user && name && !verifiedUser) state.user.name = name;
       state.prefs = {
         phone: document.getElementById("setPhone").value.trim(),
         address: document.getElementById("setAddress").value.trim(),
@@ -1325,6 +1398,7 @@
     }
 
     function renderOrders() {
+      renderOnlineOrders();
       const el = document.getElementById("ordersList");
       if (!state.orders.length) {
         el.innerHTML = `<div class="bg-white rounded-3xl border border-brand-border p-12 text-center text-sm text-brand-muted">No COD orders placed yet.</div>`;
@@ -1333,13 +1407,133 @@
       el.innerHTML = state.orders.map(o => `
         <div class="bg-white rounded-2xl border border-brand-border p-5 space-y-2 text-xs sm:text-sm">
           <div class="flex flex-wrap justify-between gap-2 border-b border-brand-border pb-2">
-            <span class="font-mono font-bold">${o.orderId}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">${o.status}</span>
+            <span class="font-mono font-bold">${escapeHtml(o.orderId)}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">${escapeHtml(o.status)}</span>
           </div>
-          <p class="text-brand-muted">${o.date} • ${o.customer.name} (${o.customer.city} - ${o.customer.pincode})</p>
-          <p class="font-bold">Total Payable: ₹${o.total.toLocaleString("en-IN")}</p>
+          <p class="text-brand-muted">${escapeHtml(o.date)} • ${escapeHtml(o.customer.name)} (${escapeHtml(o.customer.city)} - ${escapeHtml(o.customer.pincode)})</p>
+          <p class="font-bold">Total Payable: ₹${escapeHtml(Number(o.total).toLocaleString("en-IN"))}</p>
         </div>
       `).join("");
+    }
+
+    function updatePaymentChoice() {
+      const radio = document.getElementById("slkPayOnline");
+      const hint = document.getElementById("paymentHint");
+      const action = document.getElementById("onlineSignIn");
+      const button = document.getElementById("submitCheckoutButton");
+      if (!radio) return;
+      radio.disabled = !onlineAvailable || !verifiedUser;
+      action.classList.toggle("hidden", !onlineAvailable || !!verifiedUser);
+      if (radio.disabled && radio.checked) document.querySelector('input[name="slkPayMethod"][value="COD"]').checked = true;
+      const online = radio.checked && !radio.disabled;
+      hint.textContent = !onlineAvailable ? "Online payment is currently unavailable." :
+        verifiedUser ? "Signed in with Google as " + verifiedUser.email + ". Card and UPI details are entered only on TAPay." :
+        "Sign in with Google to use online payment.";
+      document.getElementById("cartTotalLabel").textContent = online ? "Total Payable" : "Payable on Delivery";
+      button.textContent = checkoutBusy ? "Please wait…" : online ? "Continue to Secure Payment" : "Confirm Cash on Delivery Order";
+      button.disabled = checkoutBusy;
+      button.classList.toggle("opacity-60",checkoutBusy);
+    }
+
+    function setCheckoutMessage(text) {
+      const el=document.getElementById("checkoutMessage");
+      el.textContent=text;
+      el.classList.toggle("hidden",!text);
+    }
+
+    function paymentLink(value) {
+      const u=new URL(value);
+      if (u.origin!=="https://api.tapay.in" || u.username || u.password || u.search || u.hash ||
+          !/^\/v2\/executepaymentrequesturl\/[a-f0-9-]{36}$/i.test(u.pathname)) throw new Error("Invalid payment destination.");
+      return u.href;
+    }
+
+    async function submitCheckout(event) {
+      event.preventDefault();
+      if(checkoutBusy)return;
+      if(!document.getElementById("slkPayOnline").checked){ submitCodOrder(event); return; }
+      if(!verifiedUser || !onlineAvailable){ showToast("Please sign in with Google."); return; }
+      normalizeCart();
+      if(!state.cart.length)return;
+      const items=state.cart.map(({id,size,qty})=>({id,size,qty}));
+      const subtotal=state.cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+      const amountMinor=(subtotal+(subtotal>=COMPANY.freeShipThreshold?0:COMPANY.shipFee))*100;
+      const customer={name:document.getElementById("coName").value.trim(),phone:document.getElementById("coPhone").value.trim(),
+        address:document.getElementById("coAddress").value.trim(),city:document.getElementById("coCity").value.trim(),
+        pincode:document.getElementById("coPincode").value.trim(),state:document.getElementById("coState").value.trim()};
+      checkoutBusy=true;
+      updatePaymentChoice();setCheckoutMessage("Creating your secure order…");
+      try {
+      const signature=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify({items,customer,amountMinor}))))).map(b=>b.toString(16).padStart(2,"0")).join("");
+      let attempt;
+      try {attempt=JSON.parse(sessionStorage.getItem("slk_payment_attempt")||"null");}catch{}
+      if(!attempt || attempt.signature!==signature) attempt={signature,key:crypto.randomUUID()};
+      sessionStorage.setItem("slk_payment_attempt",JSON.stringify(attempt));
+        const result=await api("/api/checkout/online",{method:"POST",body:{items,customer,amountMinor,key:attempt.key,acceptedTerms:document.getElementById("checkoutTerms").checked}});
+        if(result.paymentUrl){
+          const url=paymentLink(result.paymentUrl);
+          // The order has been saved on the server. Payment remains unconfirmed.
+          state.cart=[];persist();sessionStorage.removeItem("slk_payment_attempt");window.location.assign(url);return;
+        }
+        if(result.order){
+          state.cart=[];persist();sessionStorage.removeItem("slk_payment_attempt");navigateTo("/orders");
+          showToast(result.message||"Order saved. Check payment status.");
+          return;
+        }
+        throw new Error("Order status is unknown. Check My Orders before retrying.");
+      }catch(err){setCheckoutMessage(err.message);}
+      finally{checkoutBusy=false;updatePaymentChoice();}
+    }
+
+    function onlineOrderCard(order){
+      const paid=order.status==="PAID";
+      const label=paid?"Payment confirmed":order.status==="AWAITING_PAYMENT"?"Awaiting payment":"Verification pending";
+      const id=escapeHtml(order.id);
+      const itemText=(Array.isArray(order.items)?order.items:[]).map(i=>escapeHtml(i.name)+" ("+escapeHtml(i.size)+") × "+escapeHtml(i.qty)).join(", ");
+      return `<article class="bg-white rounded-2xl border border-brand-border p-5 space-y-3 text-xs sm:text-sm">
+        <div class="flex flex-wrap justify-between gap-3 border-b border-brand-border pb-3">
+          <span class="font-mono font-bold break-all">${id}</span>
+          <span class="px-3 py-1 rounded-full font-semibold ${paid?"bg-emerald-100 text-emerald-800":"bg-amber-100 text-amber-800"}">${label}</span>
+        </div>
+        <p class="text-brand-muted">${escapeHtml(new Date(order.createdAt*1000).toLocaleString("en-IN"))}</p>
+        <p>${itemText}</p><p class="font-bold">₹${escapeHtml((order.amountMinor/100).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}))}</p>
+        ${paid?"":`<p class="text-brand-muted">Do not pay again if money was debited. Refresh to verify the transaction.</p>
+        <div class="flex flex-wrap gap-2"><button onclick="refreshOnlineOrder('${id}')" class="border border-brand-border rounded-full px-4 py-2 font-semibold">Refresh payment status</button>
+        ${order.canResume&&onlineAvailable?`<button onclick="resumeOnlineOrder('${id}')" class="bg-brand-obsidian rounded-full text-white px-4 py-2 font-semibold">Continue payment</button>`:""}</div>`}
+      </article>`;
+    }
+
+    async function renderOnlineOrders() {
+      const el=document.getElementById("onlineOrdersList");
+      if (!el) return;
+      el.innerHTML='<h2 class="text-lg font-semibold">Online orders</h2>';
+      if(!verifiedUser){
+        el.innerHTML += '<p class="text-sm text-brand-muted">Sign in with Google to view verified online orders.</p>';
+        const button=document.createElement("button");
+        button.className="underline font-semibold text-sm";button.textContent="Sign in with Google";
+        button.onclick=()=>{returnAfterGoogle="/orders";navigateTo("/login");};
+        el.append(button);return;
+      }
+      try{
+        const result=await api("/api/orders");
+        if(!verifiedUser||state.route!=="/orders")return;
+        el.innerHTML='<h2 class="text-lg font-semibold">Online orders</h2>'+(result.orders.length?result.orders.map(onlineOrderCard).join(""):'<p class="text-sm text-brand-muted">No online orders yet.</p>');
+      }catch(err){ el.append(document.createTextNode(err.message)); }
+    }
+
+    async function refreshOnlineOrder(id) {
+      try{
+        const result=await api("/api/orders/"+encodeURIComponent(id)+"/refresh",{method:"POST",body:{}});
+        showToast(result.order.status==="PAID"?"Payment confirmed.":"Payment is not yet confirmed.");
+        await renderOnlineOrders();
+      }catch(err){showToast(err.message);}
+    }
+    async function resumeOnlineOrder(id) {
+      try{
+        const result=await api("/api/orders/"+encodeURIComponent(id)+"/resume",{method:"POST",body:{}});
+        if(result.paymentUrl)window.location.assign(paymentLink(result.paymentUrl));
+        else{showToast(result.message||"Check payment status.");await renderOnlineOrders();}
+      }catch(err){showToast(err.message);}
     }
 
     function openCareWhatsApp() {
@@ -1370,8 +1564,8 @@
       }
       el.innerHTML = state.tickets.map(t => `
         <div class="p-3 rounded-xl bg-brand-ivory border border-brand-border">
-          <p class="font-bold text-brand-obsidian">${t.id} — ${t.issue} (${t.orderId})</p>
-          <p class="text-brand-muted mt-0.5">${t.desc} • ${t.date}</p>
+          <p class="font-bold text-brand-obsidian">${escapeHtml(t.id)} — ${escapeHtml(t.issue)} (${escapeHtml(t.orderId)})</p>
+          <p class="text-brand-muted mt-0.5">${escapeHtml(t.desc)} • ${escapeHtml(t.date)}</p>
         </div>
       `).join("");
     }
@@ -1386,11 +1580,11 @@
                <h4 class="font-bold text-brand-obsidian">3. Governing Law</h4><p>Governed by the laws of India, with exclusive jurisdiction in <strong>New Delhi, Delhi</strong>.</p>`
       },
       privacy: {
-        title: "Privacy Policy (DPDP Act 2023 Compliant)",
+        title: "Privacy Policy",
         body: `<p><strong>Data Fiduciary:</strong> ${COMPANY.name} | <strong>Address:</strong> ${COMPANY.address}</p>
-               <p>We process personal data in compliance with India's <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>.</p>
+               <p>We process personal data to operate the store, fulfill orders and handle customer support.</p>
                <h4 class="font-bold text-brand-obsidian">1. Data We Collect</h4><p>Name, phone number, email, and delivery address strictly to fulfill orders and support requests.</p>
-               <h4 class="font-bold text-brand-obsidian">2. No Third-Party Sale</h4><p>We never sell personal data. Information is shared only with courier partners for delivery or as required by law.</p>
+               <h4 class="font-bold text-brand-obsidian">2. No Third-Party Sale</h4><p>We never sell personal data. Information needed for order processing may be shared with the payment gateway, hosting provider, and delivery partners, or as required by law.</p>
                <h4 class="font-bold text-brand-obsidian">3. Contact</h4><p>Email <strong>${COMPANY.email}</strong> or call <strong>${COMPANY.phone}</strong> for data access or deletion requests.</p>`
       },
       rtc: {
@@ -1398,7 +1592,7 @@
         body: `<p><strong>Issued By:</strong> ${COMPANY.name}</p>
                <h4 class="font-bold text-brand-obsidian">1. Order Cancellation</h4><p>Orders may be cancelled free of charge before dispatch via phone (<strong>${COMPANY.phone}</strong>) or email (<strong>${COMPANY.email}</strong>).</p>
                <h4 class="font-bold text-brand-obsidian">2. 7-Day Return &amp; Exchange</h4><p>Unworn, unwashed garments with original tags intact can be returned or exchanged within 7 calendar days of delivery.</p>
-               <h4 class="font-bold text-brand-obsidian">3. Refund Timeline</h4><p>Approved COD refunds are credited via UPI or NEFT/IMPS within 3–5 business days after quality inspection.</p>`
+               <h4 class="font-bold text-brand-obsidian">3. Refund Timeline</h4><p>Approved COD refunds are handled by the store. For an online payment refund, contact customer support with your order ID.</p>`
       },
       shipping: {
         title: "Shipping & Cash on Delivery (COD) Policy",
@@ -1408,7 +1602,7 @@
       },
       cookies: {
         title: "Cookie & Data Security Policy",
-        body: `<p>SILKYFY uses browser storage (<code>localStorage</code>) to preserve your cart, wishlist, order history, and account preferences locally for a fast shopping experience.</p>
+        body: `<p>SILKYFY uses browser storage for your cart, wishlist, COD receipts and delivery preferences. Google sign-in uses a secure session cookie. Online orders are stored on our server.</p>
                <p>We follow reasonable security standards under the IT Act, 2000 to protect customer information.</p>`
       },
       grievance: {
@@ -1455,9 +1649,11 @@
     });
 
     window.addEventListener("DOMContentLoaded", () => {
+      normalizeCart();
       updateBadges();
       updateHeaderAuth();
       renderRoute();
+      loadServerSession();
     });
   </script>
 </body>

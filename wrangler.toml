@@ -1,0 +1,22 @@
+name = "silkychain-store"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-29"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[vars]
+PUBLIC_ORIGIN = "https://www.silkychain.com"
+GOOGLE_CLIENT_ID = "1025071981002-40tburh4f3srcr2j1f4l2ahkng2df0lh.apps.googleusercontent.com"
+PAYMENTS_ENABLED = "false"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "silkychain-orders"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/5 * * * *"]
