@@ -159,7 +159,7 @@ async function statusProbe(req,env,fetcher){
   await env.DB.prepare('DELETE FROM auth_challenges WHERE nonce_hash=? AND expires_at<=?').bind(key,t).run();
   const claim=await env.DB.prepare('INSERT OR IGNORE INTO auth_challenges(nonce_hash,expires_at) VALUES(?,?)').bind(key,t+60).run();
   if(claim.meta.changes!==1)fail(429,'Please wait one minute before checking again.');
-  const fields={api_key:env.TAPAY_API_KEY,order_id:randomHex(15),per_page:'50'};
+  const fields={api_key:env.TAPAY_API_KEY,order_id:randomHex(12)};
   fields.hash=await formHash(fields,env.TAPAY_SALT_KEY);
   try{
     const r=await fetcher('https://api.tapay.in/v2/paymentstatus',{
@@ -171,7 +171,20 @@ async function statusProbe(req,env,fetcher){
     const code=Number(data?.error?.code);
     const responseHashVerified=typeof data?.hash==='string'&&/^[a-fA-F0-9]{128}$/.test(data.hash)
       ? (await jsonHash(data,env.TAPAY_SALT_KEY))===data.hash.toUpperCase():null;
-    return json({httpStatus:r.status,jsonReceived:true,apiErrorCode:Number.isSafeInteger(code)?code:null,
+    // Only return allowlisted diagnostic labels, never gateway text, credentials, or transaction details.
+    const message=typeof data?.error?.message==='string'?data.error.message.toLowerCase():'';
+    const hints=[];
+    if(/api[ _-]?key|merchant[ _-]?key/.test(message))hints.push('api_key');
+    if(/order[ _-]?id/.test(message))hints.push('order_id');
+    if(/transaction[ _-]?id/.test(message))hints.push('transaction_id');
+    if(/hash|signature|checksum|salt/.test(message))hints.push('signature');
+    if(/per[ _-]?page|page[ _-]?number|pagination/.test(message))hints.push('pagination');
+    if(/whitelist|ip address|unauthori[sz]ed|forbidden/.test(message))hints.push('access_or_ip');
+    if(/invalid param|missing param|required|mandatory/.test(message))hints.push('invalid_or_missing_parameter');
+    if(/live[ _-]?mode|test[ _-]?mode/.test(message))hints.push('payment_mode');
+    if(/merchant|account/.test(message))hints.push('merchant_account');
+    return json({probeVersion:'minimal-v2',httpStatus:r.status,jsonReceived:true,
+      apiErrorCode:Number.isSafeInteger(code)?code:null,gatewayHints:hints,
       dataReceived:Array.isArray(data?.data)&&data.data.length>0,responseHashVerified});
   }catch{return json({connectionError:true},502);}
 }
