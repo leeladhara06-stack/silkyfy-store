@@ -54,11 +54,19 @@ test('all product data matches the backend, explicit gender categories and text 
   for(const p of products){
     assert.equal(p.gender,p.id.startsWith('SLK-M-')?'MEN':'WOMEN');
     assert.ok(p.subCategory.startsWith(p.gender==='MEN'?"Men's":"Women's"));
-    assert.ok(p.desc.includes('Listed colour:'));
-    assert.ok(p.desc.includes('Listed sizes:'));
+    assert.ok(p.desc.includes('Available sizes: '+p.sizes.join(', ')));
+    assert.doesNotMatch(p.desc, /\b(?:AI|customer care|contact the store|before ordering|listed colour|listed sizes)\b/i);
+    assert.ok(p.desc.length > 90);
     assert.equal('fabric' in p,false);
     const server=catalog.products.find(x=>x.id===p.id);
     assert.deepEqual(server,Object.fromEntries(['id','sku','name','gender','subCategory','price','sizes','image','desc'].map(k=>[k,p[k]])));
+  }
+  assert.equal(new Set(products.map(p=>p.desc)).size,100);
+  for(const p of products){
+    run('openProductModal('+JSON.stringify(p.id)+')');
+    const modal=run('document.getElementById("productModalContent").innerHTML');
+    assert.doesNotMatch(modal, /\b(?:AI|customer care|contact the store|before ordering)\b/i);
+    assert.match(modal, /Illustrative image for style reference; not an actual product photograph|Style reference photograph; the actual product and colour may differ/);
   }
   for(const gender of ['MEN','WOMEN']){
     const filtered=JSON.parse(run(`state.category="${gender}";state.subCategory="ALL";JSON.stringify(getFiltered())`));
@@ -66,7 +74,7 @@ test('all product data matches the backend, explicit gender categories and text 
     assert.ok(filtered.every(p=>p.gender===gender));
   }
   assert.match(run('cardHTML(ALL_PRODUCTS.find(p=>!isGeneratedReference(p.image)))'),/Style reference/);
-  assert.match(run('cardHTML(ALL_PRODUCTS.find(p=>isGeneratedReference(p.image)))'),/AI style reference/);
+  assert.match(run('cardHTML(ALL_PRODUCTS.find(p=>isGeneratedReference(p.image)))'),/Illustrative image/);
   assert.match(run('productPicture(null,"Missing","product-img")'),/Product photo pending/);
   run('state.cart=[{id:"SLK-M-004",size:"M",qty:1,image:null}];normalizeCart()');
   assert.equal(run('state.cart[0].image'),'/product-references/SLK-M-004.webp');

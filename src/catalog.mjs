@@ -15,7 +15,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Ivory. A casual shirt style for relaxed daytime outfits; pair with chinos or shorts. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A timeless casual shirt in Ivory, ideal for relaxed daytime dressing. Style with chinos, tailored shorts or everyday denim for an understated look. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-001",
@@ -32,7 +32,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-001.webp",
-      "desc": "Listed colour: Emerald Green. A traditional saree style for celebrations, ceremonies and festive outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A traditional Kanjeevaram-style saree in Emerald Green, suited to elegant festive and ceremonial dressing. Complete the ensemble with classic jewellery and occasion accessories. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-002",
@@ -49,7 +49,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Midnight Black. A classic crew-neck tee style to pair with jeans or casual trousers. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A classic crew-neck tee in Midnight Black, bringing a clean, contemporary look to everyday dressing. Pair with denim, chinos or casual outerwear for versatile styling. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-002",
@@ -66,7 +66,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-002.webp",
-      "desc": "Listed colour: Burgundy Wine. A midi-length dress style for daytime occasions and dressed-up outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "An elegant midi dress in Burgundy Wine with a sophisticated silhouette. Style with heels and delicate accessories for dinner dates, celebrations or refined daytime occasions. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-003",
@@ -83,7 +83,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Royal Navy. A tailored blazer style to pair with dress trousers or smart-casual separates. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A tailored blazer in Royal Navy, suited to sophisticated daytime and smart-casual occasions. Style with a crisp shirt, dress trousers or coordinated separates. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-003",
@@ -100,7 +100,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-003.webp",
-      "desc": "Listed colour: Sandstone Beige. A coordinated outfit style suited to relaxed holiday dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A coordinated resort-style ensemble in Sandstone Beige for relaxed, refined dressing. Style the pieces together or combine them with complementary wardrobe separates. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-004",
@@ -117,7 +117,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-004.webp",
-      "desc": "Listed colour: Emerald Green. A pleated trouser style for tailored, smart-casual outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "Pleated Gurkha-style trousers in Emerald Green, offering a refined tailored aesthetic. Pair with a tucked-in shirt or polo for a distinguished smart-casual look. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-004",
@@ -134,7 +134,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-004.webp",
-      "desc": "Listed colour: Terracotta Rust. A high-waisted, wide-leg trouser style for relaxed or dressy outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "High-waisted palazzo pants in Terracotta Rust with an elegant wide-leg silhouette. Pair with a fitted top or blouse for a balanced, versatile outfit. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-005",
@@ -151,7 +151,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-005.webp",
-      "desc": "Listed colour: Burgundy Wine. A traditional kurta-set style for celebrations and festive dressing. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A traditional kurta set in Burgundy Wine inspired by classic Banarasi occasion dressing. Style with ethnic footwear and understated accessories for festive celebrations. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-005",
@@ -168,7 +168,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-005.webp",
-      "desc": "Listed colour: Olive Sage. An Anarkali suit-set style for festive and occasion dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "An elegant Anarkali-style ensemble in Olive Sage inspired by traditional festive dressing. Coordinate with statement earrings and ethnic footwear for special occasions. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-006",
@@ -185,7 +185,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Sandstone Beige. An Oxford button-down style for smart-casual outfits; wear with chinos or tailored trousers. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A classic button-down shirt in Sandstone Beige with a smart-casual aesthetic. Pair with chinos for everyday wear or tailored trousers for a more refined outfit. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-006",
@@ -202,7 +202,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-006.webp",
-      "desc": "Listed colour: Pearl White. A maxi-length dress style for occasions or relaxed dressy outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A graceful pleated maxi dress in Pearl White for elegant occasion dressing. Complement the flowing silhouette with understated jewellery and occasion footwear. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-007",
@@ -219,7 +219,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-007.webp",
-      "desc": "Listed colour: Terracotta Rust. A collared polo style for everyday smart-casual outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A refined collared polo in Terracotta Rust for effortless smart-casual dressing. Style with chinos, tailored shorts or denim for a versatile everyday wardrobe. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-007",
@@ -236,7 +236,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-007.webp",
-      "desc": "Listed colour: Charcoal Grey. A blouse style to pair with tailored trousers or skirts. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A sophisticated blouse in Charcoal Grey, ideal for elevating smart-casual and occasion outfits. Pair with tailored trousers or a classic skirt for a polished look. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-008",
@@ -253,7 +253,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Olive Sage. A suit-jacket style for smart office and occasion ensembles. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A refined suit jacket in Olive Sage for professional and occasion dressing. Pair with a formal shirt and tailored trousers for a cohesive, elegant look. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-008",
@@ -270,7 +270,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-008.webp",
-      "desc": "Listed colour: Powder Blue. A blazer style to wear with tailored trousers or a dress. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A refined blazer in Powder Blue for polished contemporary dressing. Layer over a blouse or dress and coordinate with tailored trousers for a sophisticated ensemble. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-009",
@@ -287,7 +287,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Pearl White. A chino trouser style for pairing with casual shirts and polos. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A versatile chino trouser in Pearl White for everyday and smart-casual dressing. Style with a polo, button-down shirt or lightweight outer layer. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-009",
@@ -304,7 +304,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-009.webp",
-      "desc": "Listed colour: Champagne Gold. An embroidered kurta style to pair with ethnic trousers or a dupatta. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A graceful embroidered kurta in Champagne Gold with a refined ethnic appeal. Pair with straight trousers and a coordinating dupatta for traditional occasions. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-010",
@@ -321,7 +321,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-010.webp",
-      "desc": "Listed colour: Charcoal Grey. A chikankari-style kurta for traditional and everyday ethnic outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A Chikankari-style kurta in Charcoal Grey with a graceful ethnic aesthetic. Pair with straight-leg ethnic trousers for festive or everyday traditional dressing. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-010",
@@ -338,7 +338,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-010.webp",
-      "desc": "Listed colour: Ivory. A floral wrap-dress style to pair with flats or heels. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A floral wrap-style midi dress in Ivory, ideal for a feminine daytime or occasion look. Pair with flats or heels and delicate accessories. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-011",
@@ -355,7 +355,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Powder Blue. A formal shirt style suited to office wear or a suit-and-tie ensemble. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A polished formal shirt in Powder Blue for office dressing and special occasions. Complete the look with tailored trousers, a blazer or a coordinated suit. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-011",
@@ -372,7 +372,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-011.webp",
-      "desc": "Listed colour: Midnight Black. A puff-sleeve shirt style for casual or smart-casual separates. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A contemporary puff-sleeve shirt in Midnight Black, combining a statement silhouette with versatile styling. Pair with tailored trousers, jeans or a skirt for a refined look. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-012",
@@ -389,7 +389,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Champagne Gold. An oversized tee style for relaxed streetwear and layered looks. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "An oversized tee in Champagne Gold with a relaxed streetwear aesthetic. Pair with straight-leg jeans, casual trousers or layered outerwear for a modern look. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-012",
@@ -406,7 +406,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-012.webp",
-      "desc": "Listed colour: Royal Navy. A wide-leg trouser style to pair with a shirt or fitted top. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "Wide-leg trousers in Royal Navy for a relaxed yet refined wardrobe. Style with a fitted top, blouse or coordinated blazer for versatile dressing. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-013",
@@ -423,7 +423,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-013.webp",
-      "desc": "Listed colour: Ivory. A bomber jacket style for casual layering over a tee. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A minimalist bomber jacket in Ivory that complements contemporary casual outfits. Layer over a tee with jeans or relaxed trousers for effortless styling. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-013",
@@ -440,7 +440,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-013.webp",
-      "desc": "Listed colour: Emerald Green. A block-print kurti style suited to everyday ethnic outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A block-print kurti in Emerald Green, bringing timeless charm to everyday ethnic dressing. Style with straight trousers or casual flats for a coordinated look. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-014",
@@ -457,7 +457,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-014.webp",
-      "desc": "Listed colour: Midnight Black. A relaxed trouser style suited to easygoing daytime outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "Relaxed trousers in Midnight Black for an easygoing daytime wardrobe. Coordinate with a casual shirt, polo or tee for understated styling. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-014",
@@ -474,7 +474,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-014.webp",
-      "desc": "Listed colour: Burgundy Wine. A square-neck dress style for daytime and casual occasion outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A square-neck dress in Burgundy Wine with a timeless, understated silhouette. Style with sandals and minimal accessories for daytime outings and casual occasions. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-015",
@@ -491,7 +491,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-015.webp",
-      "desc": "Listed colour: Royal Navy. A Nehru-vest set style to wear for festive or formal ethnic occasions. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A Nehru vest ensemble in Royal Navy with an elegant traditional silhouette. Coordinate with ethnic separates for celebrations and special occasions. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-015",
@@ -508,7 +508,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-015.webp",
-      "desc": "Listed colour: Sandstone Beige. A Schiffli-style top to pair with jeans, skirts or trousers. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A Schiffli-style top in Sandstone Beige with a delicate, feminine aesthetic. Pair with denim or tailored trousers for a stylish daytime ensemble. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-016",
@@ -525,7 +525,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-016.webp",
-      "desc": "Listed colour: Emerald Green. A resort-collar shirt style for holiday and relaxed warm-weather outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A relaxed resort-collar shirt in Emerald Green for holidays and casual outings. Pair with shorts or linen-style trousers for an easy, contemporary ensemble. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-016",
@@ -542,7 +542,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-016.webp",
-      "desc": "Listed colour: Terracotta Rust. A high-rise denim style for casual everyday outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "High-rise jeans in Terracotta Rust with a vintage-inspired silhouette. Pair with a tucked-in tee, blouse or statement shirt for contemporary everyday styling. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-017",
@@ -559,7 +559,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-017.webp",
-      "desc": "Listed colour: Burgundy Wine. A casual Henley tee style to wear with jeans or lounge trousers. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A Henley-style tee in Burgundy Wine with a casually refined aesthetic. Wear with denim or relaxed trousers for understated everyday styling. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-017",
@@ -576,7 +576,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-017.webp",
-      "desc": "Listed colour: Olive Sage. A floral saree style to wear for special occasions. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A floral saree in Olive Sage with a graceful occasion-wear aesthetic. Style with understated jewellery and elegant footwear for celebrations and gatherings. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-018",
@@ -593,7 +593,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Sandstone Beige. A denim jacket style for everyday layering with casual separates. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A classic denim jacket in Sandstone Beige for versatile casual layering. Style over a simple tee or shirt with chinos or contrasting denim. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-018",
@@ -610,7 +610,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-018.webp",
-      "desc": "Listed colour: Pearl White. A gown style for evening events and special occasions. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "An elegant evening gown in Pearl White, suited to cocktail events and special celebrations. Complete the occasion look with statement accessories and refined footwear. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-019",
@@ -627,7 +627,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Terracotta Rust. A slim-leg denim style for everyday outfits with shirts and tees. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "Slim-fit jeans in Terracotta Rust with a clean, contemporary silhouette. Pair with a classic tee, casual shirt or jacket for versatile everyday outfits. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-019",
@@ -644,7 +644,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-019.webp",
-      "desc": "Listed colour: Charcoal Grey. A coordinated vest and wide-leg trouser style for smart-casual dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A coordinated vest and wide-leg trouser ensemble in Charcoal Grey for contemporary smart-casual dressing. Complement the tailored aesthetic with minimal accessories. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-020",
@@ -661,7 +661,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-020.webp",
-      "desc": "Listed colour: Olive Sage. A festive kurta style for traditional celebrations. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A festive kurta in Olive Sage, ideal for a sophisticated traditional wardrobe. Style with ethnic trousers and classic footwear for celebratory occasions. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-020",
@@ -678,7 +678,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-020.webp",
-      "desc": "Listed colour: Powder Blue. A tapered trouser style to pair with blouses or smart-casual separates. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "Tailored cigarette-style pants in Powder Blue, ideal for polished smart-casual outfits. Coordinate with a blouse, shirt or blazer for an elegant look. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-021",
@@ -695,7 +695,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-021.webp",
-      "desc": "Listed colour: Pearl White. An evening shirt style to pair with dress trousers for a polished finish. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A refined evening shirt in Pearl White with a sophisticated styling appeal. Wear with dress trousers and understated accessories for occasion-ready dressing. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-021",
@@ -712,7 +712,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-021.webp",
-      "desc": "Listed colour: Champagne Gold. A traditional saree style for celebrations, ceremonies and festive outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A traditional Kanjeevaram-style saree in Champagne Gold, suited to elegant festive and ceremonial dressing. Complete the ensemble with classic jewellery and occasion accessories. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-022",
@@ -729,7 +729,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-022.webp",
-      "desc": "Listed colour: Charcoal Grey. A polo style for casual sporting-inspired and weekend outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A sporting-inspired polo in Charcoal Grey for a polished weekend wardrobe. Pair with chinos or tailored shorts for a classic casual ensemble. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-022",
@@ -746,7 +746,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-022.webp",
-      "desc": "Listed colour: Ivory. A midi-length dress style for daytime occasions and dressed-up outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "An elegant midi dress in Ivory with a sophisticated silhouette. Style with heels and delicate accessories for dinner dates, celebrations or refined daytime occasions. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-023",
@@ -763,7 +763,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-023.webp",
-      "desc": "Listed colour: Powder Blue. A tuxedo blazer style for formal evening occasions. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "An elegant tuxedo-style blazer in Powder Blue for formal evening occasions. Pair with dress trousers and a formal shirt to complete a sophisticated ensemble. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-023",
@@ -780,7 +780,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-023.webp",
-      "desc": "Listed colour: Midnight Black. A coordinated outfit style suited to relaxed holiday dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A coordinated resort-style ensemble in Midnight Black for relaxed, refined dressing. Style the pieces together or combine them with complementary wardrobe separates. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-024",
@@ -797,7 +797,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-024.webp",
-      "desc": "Listed colour: Champagne Gold. A formal trouser style for wearing with a shirt or matching jacket. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "Formal trousers in Champagne Gold for refined office and occasion dressing. Style with a crisp shirt and coordinated blazer for a polished ensemble. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-024",
@@ -814,7 +814,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-024.webp",
-      "desc": "Listed colour: Royal Navy. A high-waisted, wide-leg trouser style for relaxed or dressy outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "High-waisted palazzo pants in Royal Navy with an elegant wide-leg silhouette. Pair with a fitted top or blouse for a balanced, versatile outfit. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-025",
@@ -831,7 +831,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-025.webp",
-      "desc": "Listed colour: Ivory. A traditional kurta style to pair with ethnic trousers. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A Tussar-inspired kurta in Ivory with a timeless traditional aesthetic. Pair with ethnic trousers and subtle accessories for a refined ensemble. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-025",
@@ -848,7 +848,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-025.webp",
-      "desc": "Listed colour: Emerald Green. An Anarkali suit-set style for festive and occasion dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "An elegant Anarkali-style ensemble in Emerald Green inspired by traditional festive dressing. Coordinate with statement earrings and ethnic footwear for special occasions. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-026",
@@ -865,7 +865,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Midnight Black. A casual shirt style for relaxed daytime outfits; pair with chinos or shorts. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A timeless casual shirt in Midnight Black, ideal for relaxed daytime dressing. Style with chinos, tailored shorts or everyday denim for an understated look. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-026",
@@ -882,7 +882,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-026.webp",
-      "desc": "Listed colour: Burgundy Wine. A maxi-length dress style for occasions or relaxed dressy outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A graceful pleated maxi dress in Burgundy Wine for elegant occasion dressing. Complement the flowing silhouette with understated jewellery and occasion footwear. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-027",
@@ -899,7 +899,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Royal Navy. A classic crew-neck tee style to pair with jeans or casual trousers. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A classic crew-neck tee in Royal Navy, bringing a clean, contemporary look to everyday dressing. Pair with denim, chinos or casual outerwear for versatile styling. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-027",
@@ -916,7 +916,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-027.webp",
-      "desc": "Listed colour: Sandstone Beige. A blouse style to pair with tailored trousers or skirts. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A sophisticated blouse in Sandstone Beige, ideal for elevating smart-casual and occasion outfits. Pair with tailored trousers or a classic skirt for a polished look. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-028",
@@ -933,7 +933,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Emerald Green. A tailored blazer style to pair with dress trousers or smart-casual separates. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A tailored blazer in Emerald Green, suited to sophisticated daytime and smart-casual occasions. Style with a crisp shirt, dress trousers or coordinated separates. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-028",
@@ -950,7 +950,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-028.webp",
-      "desc": "Listed colour: Terracotta Rust. A blazer style to wear with tailored trousers or a dress. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A refined blazer in Terracotta Rust for polished contemporary dressing. Layer over a blouse or dress and coordinate with tailored trousers for a sophisticated ensemble. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-029",
@@ -967,7 +967,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-029.webp",
-      "desc": "Listed colour: Burgundy Wine. A pleated trouser style for tailored, smart-casual outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "Pleated Gurkha-style trousers in Burgundy Wine, offering a refined tailored aesthetic. Pair with a tucked-in shirt or polo for a distinguished smart-casual look. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-029",
@@ -984,7 +984,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-029.webp",
-      "desc": "Listed colour: Olive Sage. An embroidered kurta style to pair with ethnic trousers or a dupatta. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A graceful embroidered kurta in Olive Sage with a refined ethnic appeal. Pair with straight trousers and a coordinating dupatta for traditional occasions. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-030",
@@ -1001,7 +1001,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-030.webp",
-      "desc": "Listed colour: Sandstone Beige. A traditional kurta-set style for celebrations and festive dressing. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A traditional kurta set in Sandstone Beige inspired by classic Banarasi occasion dressing. Style with ethnic footwear and understated accessories for festive celebrations. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-030",
@@ -1018,7 +1018,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-030.webp",
-      "desc": "Listed colour: Pearl White. A floral wrap-dress style to pair with flats or heels. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A floral wrap-style midi dress in Pearl White, ideal for a feminine daytime or occasion look. Pair with flats or heels and delicate accessories. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-031",
@@ -1035,7 +1035,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Terracotta Rust. An Oxford button-down style for smart-casual outfits; wear with chinos or tailored trousers. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A classic button-down shirt in Terracotta Rust with a smart-casual aesthetic. Pair with chinos for everyday wear or tailored trousers for a more refined outfit. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-031",
@@ -1052,7 +1052,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-031.webp",
-      "desc": "Listed colour: Charcoal Grey. A puff-sleeve shirt style for casual or smart-casual separates. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A contemporary puff-sleeve shirt in Charcoal Grey, combining a statement silhouette with versatile styling. Pair with tailored trousers, jeans or a skirt for a refined look. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-032",
@@ -1069,7 +1069,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-032.webp",
-      "desc": "Listed colour: Olive Sage. A collared polo style for everyday smart-casual outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A refined collared polo in Olive Sage for effortless smart-casual dressing. Style with chinos, tailored shorts or denim for a versatile everyday wardrobe. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-032",
@@ -1086,7 +1086,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-032.webp",
-      "desc": "Listed colour: Powder Blue. A wide-leg trouser style to pair with a shirt or fitted top. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "Wide-leg trousers in Powder Blue for a relaxed yet refined wardrobe. Style with a fitted top, blouse or coordinated blazer for versatile dressing. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-033",
@@ -1103,7 +1103,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Pearl White. A suit-jacket style for smart office and occasion ensembles. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A refined suit jacket in Pearl White for professional and occasion dressing. Pair with a formal shirt and tailored trousers for a cohesive, elegant look. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-033",
@@ -1120,7 +1120,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-033.webp",
-      "desc": "Listed colour: Champagne Gold. A block-print kurti style suited to everyday ethnic outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A block-print kurti in Champagne Gold, bringing timeless charm to everyday ethnic dressing. Style with straight trousers or casual flats for a coordinated look. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-034",
@@ -1137,7 +1137,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Charcoal Grey. A chino trouser style for pairing with casual shirts and polos. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A versatile chino trouser in Charcoal Grey for everyday and smart-casual dressing. Style with a polo, button-down shirt or lightweight outer layer. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-034",
@@ -1154,7 +1154,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-034.webp",
-      "desc": "Listed colour: Ivory. A square-neck dress style for daytime and casual occasion outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A square-neck dress in Ivory with a timeless, understated silhouette. Style with sandals and minimal accessories for daytime outings and casual occasions. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-035",
@@ -1171,7 +1171,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-035.webp",
-      "desc": "Listed colour: Powder Blue. A chikankari-style kurta for traditional and everyday ethnic outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A Chikankari-style kurta in Powder Blue with a graceful ethnic aesthetic. Pair with straight-leg ethnic trousers for festive or everyday traditional dressing. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-035",
@@ -1188,7 +1188,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-035.webp",
-      "desc": "Listed colour: Midnight Black. A Schiffli-style top to pair with jeans, skirts or trousers. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A Schiffli-style top in Midnight Black with a delicate, feminine aesthetic. Pair with denim or tailored trousers for a stylish daytime ensemble. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-036",
@@ -1205,7 +1205,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Champagne Gold. A formal shirt style suited to office wear or a suit-and-tie ensemble. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A polished formal shirt in Champagne Gold for office dressing and special occasions. Complete the look with tailored trousers, a blazer or a coordinated suit. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-036",
@@ -1222,7 +1222,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-036.webp",
-      "desc": "Listed colour: Royal Navy. A high-rise denim style for casual everyday outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "High-rise jeans in Royal Navy with a vintage-inspired silhouette. Pair with a tucked-in tee, blouse or statement shirt for contemporary everyday styling. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-037",
@@ -1239,7 +1239,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Ivory. An oversized tee style for relaxed streetwear and layered looks. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "An oversized tee in Ivory with a relaxed streetwear aesthetic. Pair with straight-leg jeans, casual trousers or layered outerwear for a modern look. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-037",
@@ -1256,7 +1256,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-037.webp",
-      "desc": "Listed colour: Emerald Green. A floral saree style to wear for special occasions. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A floral saree in Emerald Green with a graceful occasion-wear aesthetic. Style with understated jewellery and elegant footwear for celebrations and gatherings. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-038",
@@ -1273,7 +1273,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-038.webp",
-      "desc": "Listed colour: Midnight Black. A bomber jacket style for casual layering over a tee. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A minimalist bomber jacket in Midnight Black that complements contemporary casual outfits. Layer over a tee with jeans or relaxed trousers for effortless styling. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-038",
@@ -1290,7 +1290,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-038.webp",
-      "desc": "Listed colour: Burgundy Wine. A gown style for evening events and special occasions. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "An elegant evening gown in Burgundy Wine, suited to cocktail events and special celebrations. Complete the occasion look with statement accessories and refined footwear. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-039",
@@ -1307,7 +1307,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-039.webp",
-      "desc": "Listed colour: Royal Navy. A relaxed trouser style suited to easygoing daytime outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "Relaxed trousers in Royal Navy for an easygoing daytime wardrobe. Coordinate with a casual shirt, polo or tee for understated styling. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-039",
@@ -1324,7 +1324,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-039.webp",
-      "desc": "Listed colour: Sandstone Beige. A coordinated vest and wide-leg trouser style for smart-casual dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A coordinated vest and wide-leg trouser ensemble in Sandstone Beige for contemporary smart-casual dressing. Complement the tailored aesthetic with minimal accessories. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-040",
@@ -1341,7 +1341,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-040.webp",
-      "desc": "Listed colour: Emerald Green. A Nehru-vest set style to wear for festive or formal ethnic occasions. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A Nehru vest ensemble in Emerald Green with an elegant traditional silhouette. Coordinate with ethnic separates for celebrations and special occasions. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-040",
@@ -1358,7 +1358,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-040.webp",
-      "desc": "Listed colour: Terracotta Rust. A tapered trouser style to pair with blouses or smart-casual separates. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "Tailored cigarette-style pants in Terracotta Rust, ideal for polished smart-casual outfits. Coordinate with a blouse, shirt or blazer for an elegant look. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-041",
@@ -1375,7 +1375,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-041.webp",
-      "desc": "Listed colour: Burgundy Wine. A resort-collar shirt style for holiday and relaxed warm-weather outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A relaxed resort-collar shirt in Burgundy Wine for holidays and casual outings. Pair with shorts or linen-style trousers for an easy, contemporary ensemble. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-041",
@@ -1392,7 +1392,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-041.webp",
-      "desc": "Listed colour: Olive Sage. A traditional saree style for celebrations, ceremonies and festive outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A traditional Kanjeevaram-style saree in Olive Sage, suited to elegant festive and ceremonial dressing. Complete the ensemble with classic jewellery and occasion accessories. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-042",
@@ -1409,7 +1409,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-042.webp",
-      "desc": "Listed colour: Sandstone Beige. A casual Henley tee style to wear with jeans or lounge trousers. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A Henley-style tee in Sandstone Beige with a casually refined aesthetic. Wear with denim or relaxed trousers for understated everyday styling. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-042",
@@ -1426,7 +1426,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-042.webp",
-      "desc": "Listed colour: Pearl White. A midi-length dress style for daytime occasions and dressed-up outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "An elegant midi dress in Pearl White with a sophisticated silhouette. Style with heels and delicate accessories for dinner dates, celebrations or refined daytime occasions. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-043",
@@ -1443,7 +1443,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Terracotta Rust. A denim jacket style for everyday layering with casual separates. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A classic denim jacket in Terracotta Rust for versatile casual layering. Style over a simple tee or shirt with chinos or contrasting denim. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-043",
@@ -1460,7 +1460,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-043.webp",
-      "desc": "Listed colour: Charcoal Grey. A coordinated outfit style suited to relaxed holiday dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A coordinated resort-style ensemble in Charcoal Grey for relaxed, refined dressing. Style the pieces together or combine them with complementary wardrobe separates. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-044",
@@ -1477,7 +1477,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=720&q=85",
-      "desc": "Listed colour: Olive Sage. A slim-leg denim style for everyday outfits with shirts and tees. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "Slim-fit jeans in Olive Sage with a clean, contemporary silhouette. Pair with a classic tee, casual shirt or jacket for versatile everyday outfits. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-044",
@@ -1494,7 +1494,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-044.webp",
-      "desc": "Listed colour: Powder Blue. A high-waisted, wide-leg trouser style for relaxed or dressy outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "High-waisted palazzo pants in Powder Blue with an elegant wide-leg silhouette. Pair with a fitted top or blouse for a balanced, versatile outfit. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-045",
@@ -1511,7 +1511,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-045.webp",
-      "desc": "Listed colour: Pearl White. A festive kurta style for traditional celebrations. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A festive kurta in Pearl White, ideal for a sophisticated traditional wardrobe. Style with ethnic trousers and classic footwear for celebratory occasions. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-045",
@@ -1528,7 +1528,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-045.webp",
-      "desc": "Listed colour: Champagne Gold. An Anarkali suit-set style for festive and occasion dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "An elegant Anarkali-style ensemble in Champagne Gold inspired by traditional festive dressing. Coordinate with statement earrings and ethnic footwear for special occasions. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-046",
@@ -1545,7 +1545,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-046.webp",
-      "desc": "Listed colour: Charcoal Grey. An evening shirt style to pair with dress trousers for a polished finish. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A refined evening shirt in Charcoal Grey with a sophisticated styling appeal. Wear with dress trousers and understated accessories for occasion-ready dressing. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-046",
@@ -1562,7 +1562,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-046.webp",
-      "desc": "Listed colour: Ivory. A maxi-length dress style for occasions or relaxed dressy outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A graceful pleated maxi dress in Ivory for elegant occasion dressing. Complement the flowing silhouette with understated jewellery and occasion footwear. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-047",
@@ -1579,7 +1579,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-047.webp",
-      "desc": "Listed colour: Powder Blue. A polo style for casual sporting-inspired and weekend outfits. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A sporting-inspired polo in Powder Blue for a polished weekend wardrobe. Pair with chinos or tailored shorts for a classic casual ensemble. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-047",
@@ -1596,7 +1596,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-047.webp",
-      "desc": "Listed colour: Midnight Black. A blouse style to pair with tailored trousers or skirts. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A sophisticated blouse in Midnight Black, ideal for elevating smart-casual and occasion outfits. Pair with tailored trousers or a classic skirt for a polished look. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-048",
@@ -1613,7 +1613,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-048.webp",
-      "desc": "Listed colour: Champagne Gold. A tuxedo blazer style for formal evening occasions. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "An elegant tuxedo-style blazer in Champagne Gold for formal evening occasions. Pair with dress trousers and a formal shirt to complete a sophisticated ensemble. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-048",
@@ -1630,7 +1630,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-048.webp",
-      "desc": "Listed colour: Royal Navy. A blazer style to wear with tailored trousers or a dress. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A refined blazer in Royal Navy for polished contemporary dressing. Layer over a blouse or dress and coordinate with tailored trousers for a sophisticated ensemble. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-049",
@@ -1647,7 +1647,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-049.webp",
-      "desc": "Listed colour: Ivory. A formal trouser style for wearing with a shirt or matching jacket. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "Formal trousers in Ivory for refined office and occasion dressing. Style with a crisp shirt and coordinated blazer for a polished ensemble. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-049",
@@ -1664,7 +1664,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-049.webp",
-      "desc": "Listed colour: Emerald Green. An embroidered kurta style to pair with ethnic trousers or a dupatta. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A graceful embroidered kurta in Emerald Green with a refined ethnic appeal. Pair with straight trousers and a coordinating dupatta for traditional occasions. Available sizes: XS, S, M, L, XL."
     },
     {
       "id": "SLK-M-050",
@@ -1681,7 +1681,7 @@ export const catalog = {
         "XXL"
       ],
       "image": "/product-references/SLK-M-050.webp",
-      "desc": "Listed colour: Midnight Black. A traditional kurta style to pair with ethnic trousers. Listed sizes: S, M, L, XL, XXL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A Tussar-inspired kurta in Midnight Black with a timeless traditional aesthetic. Pair with ethnic trousers and subtle accessories for a refined ensemble. Available sizes: S, M, L, XL, XXL."
     },
     {
       "id": "SLK-W-050",
@@ -1698,7 +1698,7 @@ export const catalog = {
         "XL"
       ],
       "image": "/product-references/SLK-W-050.webp",
-      "desc": "Listed colour: Burgundy Wine. A floral wrap-dress style to pair with flats or heels. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
+      "desc": "A floral wrap-style midi dress in Burgundy Wine, ideal for a feminine daytime or occasion look. Pair with flats or heels and delicate accessories. Available sizes: XS, S, M, L, XL."
     }
   ],
   "shipping": {
