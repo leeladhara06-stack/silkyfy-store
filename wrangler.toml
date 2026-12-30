@@ -1,0 +1,27 @@
+name = "silkyfy-store"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-29"
+workers_dev = true
+preview_urls = false
+routes = [{ pattern = "*silkychain.com/*", zone_name = "silkychain.com" }]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[vars]
+PUBLIC_ORIGIN = "https://www.silkychain.com"
+PUBLIC_ORIGIN_ALIAS = "https://silkychain.com"
+GOOGLE_CLIENT_ID = "1025071981002-40tburh4f3srcr2j1f4l2ahkng2df0lh.apps.googleusercontent.com"
+PAYMENTS_ENABLED = "false"
+TOPAY_ENVIRONMENT = "uat"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "silkychain-orders-live"
+database_id = "232dd4c9-b080-4ef5-90c3-48114f9ba02f"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/5 * * * *"]
