@@ -66,7 +66,9 @@ test('all product data matches the backend, explicit gender categories and text 
     run('openProductModal('+JSON.stringify(p.id)+')');
     const modal=run('document.getElementById("productModalContent").innerHTML');
     assert.doesNotMatch(modal, /\b(?:AI|customer care|contact the store|before ordering)\b/i);
-    assert.match(modal, /Illustrative image for style reference; not an actual product photograph|Style reference photograph; the actual product and colour may differ/);
+    assert.match(modal, /data-reference-label[^>]*>Illustrative image<\/span>/);
+    assert.match(modal, /not an actual product photograph/);
+    assert.doesNotMatch(modal, /actual product and colour may differ|Illustrative image for style reference/);
   }
   for(const gender of ['MEN','WOMEN']){
     const filtered=JSON.parse(run(`state.category="${gender}";state.subCategory="ALL";JSON.stringify(getFiltered())`));

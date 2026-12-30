@@ -1078,8 +1078,9 @@
       const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
       document.getElementById("productModalContent").innerHTML = `
         <div class="bg-brand-sand p-4 flex items-center justify-center">
-          <div class="aspect-[3/4] w-full rounded-xl overflow-hidden bg-white">
+          <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-white">
             ${productPicture(p.image, p.name, "w-full h-full object-cover object-top")}
+            ${p.image ? '<span data-reference-label class="absolute bottom-2 left-2 bg-white/95 text-[10px] px-2 py-1 rounded-md pointer-events-none">Illustrative image</span>' : ''}
           </div>
         </div>
         <div class="p-6 flex flex-col justify-between space-y-5">
@@ -1095,7 +1096,6 @@
               <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${off}% OFF</span>
             </div>
             <p class="text-xs text-brand-muted leading-relaxed">${escapeHtml(p.desc)}</p>
-            <p class="text-xs text-brand-muted">${isGeneratedReference(p.image) ? "Illustrative image for style reference; not an actual product photograph." : p.image ? "Style reference photograph; the actual product and colour may differ." : "Product photograph is currently unavailable."}</p>
             <div>
               <p class="text-xs font-semibold uppercase tracking-wider mb-2">Select Size</p>
               <div class="flex flex-wrap gap-2">
