@@ -31,7 +31,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-001.webp",
       "desc": "Listed colour: Emerald Green. A traditional saree style for celebrations, ceremonies and festive outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -65,7 +65,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-002.webp",
       "desc": "Listed colour: Burgundy Wine. A midi-length dress style for daytime occasions and dressed-up outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -133,7 +133,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-004.webp",
       "desc": "Listed colour: Terracotta Rust. A high-waisted, wide-leg trouser style for relaxed or dressy outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -167,7 +167,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-005.webp",
       "desc": "Listed colour: Olive Sage. An Anarkali suit-set style for festive and occasion dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -201,7 +201,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-006.webp",
       "desc": "Listed colour: Pearl White. A maxi-length dress style for occasions or relaxed dressy outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -303,7 +303,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-009.webp",
       "desc": "Listed colour: Champagne Gold. An embroidered kurta style to pair with ethnic trousers or a dupatta. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -337,7 +337,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-010.webp",
       "desc": "Listed colour: Ivory. A floral wrap-dress style to pair with flats or heels. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -371,7 +371,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-011.webp",
       "desc": "Listed colour: Midnight Black. A puff-sleeve shirt style for casual or smart-casual separates. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -405,7 +405,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-012.webp",
       "desc": "Listed colour: Royal Navy. A wide-leg trouser style to pair with a shirt or fitted top. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -439,7 +439,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-013.webp",
       "desc": "Listed colour: Emerald Green. A block-print kurti style suited to everyday ethnic outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -507,7 +507,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-015.webp",
       "desc": "Listed colour: Sandstone Beige. A Schiffli-style top to pair with jeans, skirts or trousers. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -575,7 +575,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-017.webp",
       "desc": "Listed colour: Olive Sage. A floral saree style to wear for special occasions. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -609,7 +609,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-018.webp",
       "desc": "Listed colour: Pearl White. A gown style for evening events and special occasions. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -677,7 +677,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-020.webp",
       "desc": "Listed colour: Powder Blue. A tapered trouser style to pair with blouses or smart-casual separates. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -711,7 +711,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-021.webp",
       "desc": "Listed colour: Champagne Gold. A traditional saree style for celebrations, ceremonies and festive outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -745,7 +745,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-022.webp",
       "desc": "Listed colour: Ivory. A midi-length dress style for daytime occasions and dressed-up outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -813,7 +813,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-024.webp",
       "desc": "Listed colour: Royal Navy. A high-waisted, wide-leg trouser style for relaxed or dressy outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -847,7 +847,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-025.webp",
       "desc": "Listed colour: Emerald Green. An Anarkali suit-set style for festive and occasion dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -881,7 +881,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-026.webp",
       "desc": "Listed colour: Burgundy Wine. A maxi-length dress style for occasions or relaxed dressy outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -983,7 +983,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-029.webp",
       "desc": "Listed colour: Olive Sage. An embroidered kurta style to pair with ethnic trousers or a dupatta. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1017,7 +1017,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-030.webp",
       "desc": "Listed colour: Pearl White. A floral wrap-dress style to pair with flats or heels. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1051,7 +1051,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-031.webp",
       "desc": "Listed colour: Charcoal Grey. A puff-sleeve shirt style for casual or smart-casual separates. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1085,7 +1085,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-032.webp",
       "desc": "Listed colour: Powder Blue. A wide-leg trouser style to pair with a shirt or fitted top. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1119,7 +1119,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-033.webp",
       "desc": "Listed colour: Champagne Gold. A block-print kurti style suited to everyday ethnic outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1187,7 +1187,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-035.webp",
       "desc": "Listed colour: Midnight Black. A Schiffli-style top to pair with jeans, skirts or trousers. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1255,7 +1255,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-037.webp",
       "desc": "Listed colour: Emerald Green. A floral saree style to wear for special occasions. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1289,7 +1289,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-038.webp",
       "desc": "Listed colour: Burgundy Wine. A gown style for evening events and special occasions. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1357,7 +1357,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-040.webp",
       "desc": "Listed colour: Terracotta Rust. A tapered trouser style to pair with blouses or smart-casual separates. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1391,7 +1391,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-041.webp",
       "desc": "Listed colour: Olive Sage. A traditional saree style for celebrations, ceremonies and festive outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1425,7 +1425,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-042.webp",
       "desc": "Listed colour: Pearl White. A midi-length dress style for daytime occasions and dressed-up outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1493,7 +1493,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-044.webp",
       "desc": "Listed colour: Powder Blue. A high-waisted, wide-leg trouser style for relaxed or dressy outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1527,7 +1527,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-045.webp",
       "desc": "Listed colour: Champagne Gold. An Anarkali suit-set style for festive and occasion dressing. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1561,7 +1561,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-046.webp",
       "desc": "Listed colour: Ivory. A maxi-length dress style for occasions or relaxed dressy outfits. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1663,7 +1663,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-049.webp",
       "desc": "Listed colour: Emerald Green. An embroidered kurta style to pair with ethnic trousers or a dupatta. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     },
     {
@@ -1697,7 +1697,7 @@ export const catalog = {
         "L",
         "XL"
       ],
-      "image": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=720&q=85",
+      "image": "/product-references/SLK-W-050.webp",
       "desc": "Listed colour: Burgundy Wine. A floral wrap-dress style to pair with flats or heels. Listed sizes: XS, S, M, L, XL. Contact the store to confirm exact fabric, measurements and care instructions before ordering."
     }
   ],

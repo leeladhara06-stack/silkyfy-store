@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {catalog} from '../src/catalog.mjs';
 const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
@@ -32,14 +33,21 @@ test('all product data matches the backend, explicit gender categories and text 
   assert.equal(products.filter(p=>p.gender==='WOMEN').length,50);
   assert.ok(products.every(p=>typeof p.image==='string' && p.image.length>0));
   const generated=products.filter(p=>p.image.startsWith('/product-references/'));
-  assert.equal(generated.length,45);
-  assert.equal(new Set(generated.map(p=>p.image)).size,45);
+  assert.equal(generated.length,80);
+  assert.equal(new Set(generated.map(p=>p.image)).size,80);
   for(const p of generated){
     assert.equal(p.image,'/product-references/'+p.sku+'.webp');
     const bytes=readFileSync(new URL('../public'+p.image,import.meta.url));
     assert.equal(bytes.toString('ascii',0,4),'RIFF');
     assert.equal(bytes.toString('ascii',8,12),'WEBP');
   }
+  const womenProducts = products.filter(p=>p.gender==='WOMEN');
+  assert.equal(womenProducts.length,50);
+  assert.ok(womenProducts.every(p=>p.image==='/product-references/'+p.sku+'.webp'));
+  assert.equal(new Set(womenProducts.map(p=>p.image)).size,50);
+  // Verify actual file bytes differ, not just their filenames.
+  const hashes=womenProducts.map(p=>createHash('sha256').update(readFileSync(new URL('../public'+p.image,import.meta.url))).digest('hex'));
+  assert.equal(new Set(hashes).size,50);
   const menImages=new Set(products.filter(p=>p.gender==='MEN'&&p.image).map(p=>p.image));
   const womenImages=new Set(products.filter(p=>p.gender==='WOMEN'&&p.image).map(p=>p.image));
   assert.equal([...menImages].filter(i=>womenImages.has(i)).length,0);
